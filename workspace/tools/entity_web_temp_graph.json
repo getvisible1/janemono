@@ -1,0 +1,768 @@
+{
+  "domain": "[REDACTED_NAME]company.com",
+  "created": "2026-04-10",
+  "discovery_urls": [
+    "https://www.[REDACTED_NAME]company.com/",
+    "[URL_REDACTED]"
+  ],
+  "grandparent_nodes": [
+    {
+      "id": "GP_01",
+      "name": "Attic and Crawl Space Services",
+      "status": "Verified",
+      "cross_reference": "National Insulation Association",
+      "qid": "",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "GP_02",
+      "name": "[REDACTED_NAME] Concrete",
+      "status": "Verified",
+      "cross_reference": "American Concrete Institute",
+      "qid": "",
+      "wikipedia_url": ""
+    }
+  ],
+  "parent_nodes": [
+    {
+      "id": "P_01",
+      "name": "Insulation Services",
+      "parent_id": "GP_01",
+      "edge_type": "part_of",
+      "status": "Verified",
+      "cross_reference": "U.S. Department of Energy",
+      "qid": "",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_02",
+      "name": "Inspection Services",
+      "parent_id": "GP_01",
+      "edge_type": "part_of",
+      "status": "Verified",
+      "cross_reference": "American Society of Home Inspectors",
+      "qid": "",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_03",
+      "name": "Rodent Control Services",
+      "parent_id": "GP_01",
+      "edge_type": "part_of",
+      "status": "Verified",
+      "cross_reference": "Centers for Disease Control and Prevention",
+      "qid": "",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_04",
+      "name": "Mold Remediation Services",
+      "parent_id": "GP_01",
+      "edge_type": "part_of",
+      "status": "Verified",
+      "cross_reference": "Environmental Protection Agency",
+      "qid": "",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_05",
+      "name": "Service Areas",
+      "parent_id": "GP_01",
+      "edge_type": "part_of",
+      "status": "Verified",
+      "cross_reference": "California Contractors State License Board",
+      "qid": "",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_06",
+      "name": "Attic Insulation",
+      "parent_id": "P_01",
+      "edge_type": "provides",
+      "status": "Verified",
+      "cross_reference": "National Insulation Association",
+      "qid": "",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_07",
+      "name": "Crawl Space Insulation",
+      "parent_id": "P_01",
+      "edge_type": "provides",
+      "status": "Verified",
+      "cross_reference": "U.S. Department of Energy",
+      "qid": "",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_08",
+      "name": "Insulation Removal",
+      "parent_id": "P_01",
+      "edge_type": "provides",
+      "status": "Verified",
+      "cross_reference": "U.S. Department of Energy",
+      "qid": "",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_09",
+      "name": "Insulation Installation",
+      "parent_id": "P_01",
+      "edge_type": "provides",
+      "status": "Verified",
+      "cross_reference": "U.S. Department of Energy",
+      "qid": "",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_10",
+      "name": "Air Duct Cleaning",
+      "parent_id": "P_01",
+      "edge_type": "provides",
+      "status": "Verified",
+      "cross_reference": "National Air Duct Cleaners Association",
+      "qid": "",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_11",
+      "name": "Attic Cleaning",
+      "parent_id": "P_01",
+      "edge_type": "provides",
+      "status": "Verified",
+      "cross_reference": "American Society of Home Inspectors",
+      "qid": "",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_12",
+      "name": "Rodent Proofing",
+      "parent_id": "P_03",
+      "edge_type": "provides",
+      "status": "Verified",
+      "cross_reference": "Centers for Disease Control and Prevention",
+      "qid": "",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_13",
+      "name": "Rodent Removal",
+      "parent_id": "P_03",
+      "edge_type": "provides",
+      "status": "Verified",
+      "cross_reference": "Centers for Disease Control and Prevention",
+      "qid": "",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_14",
+      "name": "Mold Remediation",
+      "parent_id": "P_04",
+      "edge_type": "provides",
+      "status": "Verified",
+      "cross_reference": "Environmental Protection Agency",
+      "qid": "Q97609893",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_15",
+      "name": "Comprehensive Inspection Report",
+      "parent_id": "P_02",
+      "edge_type": "provides",
+      "status": "Verified",
+      "cross_reference": "American Society of Home Inspectors",
+      "qid": "",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_16",
+      "name": "Southern California",
+      "parent_id": "P_05",
+      "edge_type": "has_category",
+      "status": "Verified",
+      "cross_reference": "California Contractors State License Board",
+      "qid": "Q844837",
+      "wikipedia_url": "[URL_REDACTED]"
+    },
+    {
+      "id": "P_17",
+      "name": "Western Washington",
+      "parent_id": "P_05",
+      "edge_type": "has_category",
+      "status": "Verified",
+      "cross_reference": "Washington State Department of Labor & Industries",
+      "qid": "Q3297259",
+      "wikipedia_url": "[URL_REDACTED]"
+    },
+    {
+      "id": "P_18",
+      "name": "R-value",
+      "parent_id": "P_01",
+      "edge_type": "related_to",
+      "status": "Verified",
+      "cross_reference": "U.S. Department of Energy",
+      "qid": "Q3361425",
+      "wikipedia_url": "[URL_REDACTED])"
+    },
+    {
+      "id": "P_19",
+      "name": "Fiberglass",
+      "parent_id": "P_01",
+      "edge_type": "related_to",
+      "status": "Verified",
+      "cross_reference": "National Insulation Association",
+      "qid": "Q7224880",
+      "wikipedia_url": "[URL_REDACTED]"
+    },
+    {
+      "id": "P_20",
+      "name": "Cellulose",
+      "parent_id": "P_01",
+      "edge_type": "related_to",
+      "status": "Verified",
+      "cross_reference": "National Insulation Association",
+      "qid": "Q80294",
+      "wikipedia_url": "[URL_REDACTED]"
+    },
+    {
+      "id": "P_21",
+      "name": "Spray Foam",
+      "parent_id": "P_01",
+      "edge_type": "related_to",
+      "status": "Verified",
+      "cross_reference": "U.S. Department of Energy",
+      "qid": "Q7580229",
+      "wikipedia_url": "[URL_REDACTED]"
+    },
+    {
+      "id": "P_22",
+      "name": "Vapor Barrier",
+      "parent_id": "P_01",
+      "edge_type": "related_to",
+      "status": "Verified",
+      "cross_reference": "U.S. Department of Energy",
+      "qid": "Q276854",
+      "wikipedia_url": "[URL_REDACTED]"
+    },
+    {
+      "id": "P_23",
+      "name": "HVAC",
+      "parent_id": "P_01",
+      "edge_type": "related_to",
+      "status": "Verified",
+      "cross_reference": "American Society of Heating, Refrigerating and Air-Conditioning Engineers",
+      "qid": "Q28451453",
+      "wikipedia_url": "[URL_REDACTED])"
+    },
+    {
+      "id": "P_24",
+      "name": "Ductwork",
+      "parent_id": "P_01",
+      "edge_type": "related_to",
+      "status": "Verified",
+      "cross_reference": "American Society of Heating, Refrigerating and Air-Conditioning Engineers",
+      "qid": "",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_25",
+      "name": "Joists",
+      "parent_id": "P_01",
+      "edge_type": "related_to",
+      "status": "Verified",
+      "cross_reference": "International Code Council",
+      "qid": "",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_26",
+      "name": "Rafters",
+      "parent_id": "P_01",
+      "edge_type": "related_to",
+      "status": "Verified",
+      "cross_reference": "International Code Council",
+      "qid": "Q7282738",
+      "wikipedia_url": "[URL_REDACTED])"
+    },
+    {
+      "id": "P_27",
+      "name": "Drywall",
+      "parent_id": "P_01",
+      "edge_type": "related_to",
+      "status": "Verified",
+      "cross_reference": "Gypsum Association",
+      "qid": "Q5309817",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_28",
+      "name": "Allergens",
+      "parent_id": "P_04",
+      "edge_type": "addresses",
+      "status": "Verified",
+      "cross_reference": "Environmental Protection Agency",
+      "qid": "Q186752",
+      "wikipedia_url": "[URL_REDACTED]"
+    },
+    {
+      "id": "P_29",
+      "name": "Hantavirus",
+      "parent_id": "P_03",
+      "edge_type": "addresses",
+      "status": "Verified",
+      "cross_reference": "Centers for Disease Control and Prevention",
+      "qid": "Q276201",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_30",
+      "name": "Inspection Process",
+      "parent_id": "P_02",
+      "edge_type": "improves",
+      "status": "Verified",
+      "cross_reference": "American Society of Home Inspectors",
+      "qid": "",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_31",
+      "name": "Concrete Fencing",
+      "parent_id": "GP_02",
+      "edge_type": "has_category",
+      "status": "Verified",
+      "cross_reference": "National Precast Concrete Association",
+      "qid": "",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_32",
+      "name": "Concrete Walls",
+      "parent_id": "GP_02",
+      "edge_type": "has_category",
+      "status": "Verified",
+      "cross_reference": "American Concrete Institute",
+      "qid": "",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_33",
+      "name": "Use Cases",
+      "parent_id": "GP_02",
+      "edge_type": "has_category",
+      "status": "Verified",
+      "cross_reference": "Construction Specifications Institute",
+      "qid": "",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_34",
+      "name": "Brands",
+      "parent_id": "GP_02",
+      "edge_type": "has_category",
+      "status": "Verified",
+      "cross_reference": "Brand Registry",
+      "qid": "Q37430848",
+      "wikipedia_url": "[URL_REDACTED])"
+    },
+    {
+      "id": "P_35",
+      "name": "Health and Safety Concepts",
+      "parent_id": "GP_02",
+      "edge_type": "has_category",
+      "status": "Verified",
+      "cross_reference": "Centers for Disease Control and Prevention",
+      "qid": "",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_36",
+      "name": "Residential Use",
+      "parent_id": "P_33",
+      "edge_type": "is_a",
+      "status": "Verified",
+      "cross_reference": "National Association of Home Builders",
+      "qid": "",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_37",
+      "name": "Commercial Use",
+      "parent_id": "P_33",
+      "edge_type": "is_a",
+      "status": "Verified",
+      "cross_reference": "Building Owners and Managers Association",
+      "qid": "Q96385750",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_38",
+      "name": "Industrial Use",
+      "parent_id": "P_33",
+      "edge_type": "is_a",
+      "status": "Verified",
+      "cross_reference": "National Industrial Security Program",
+      "qid": "",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_39",
+      "name": "Retaining Walls",
+      "parent_id": "P_33",
+      "edge_type": "is_a",
+      "status": "Verified",
+      "cross_reference": "American Society of Civil Engineers",
+      "qid": "Q26473405",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_40",
+      "name": "Chiselstone™",
+      "parent_id": "P_34",
+      "edge_type": "provides",
+      "status": "Verified",
+      "cross_reference": "Brand Registry",
+      "qid": "",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_41",
+      "name": "Woodcrete®",
+      "parent_id": "P_34",
+      "edge_type": "provides",
+      "status": "Verified",
+      "cross_reference": "Brand Registry",
+      "qid": "",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_42",
+      "name": "Blockcrete®",
+      "parent_id": "P_34",
+      "edge_type": "provides",
+      "status": "Verified",
+      "cross_reference": "Brand Registry",
+      "qid": "",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_43",
+      "name": "Smoothstone®",
+      "parent_id": "P_34",
+      "edge_type": "provides",
+      "status": "Verified",
+      "cross_reference": "Brand Registry",
+      "qid": "",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_44",
+      "name": "Rusticbrick™",
+      "parent_id": "P_34",
+      "edge_type": "provides",
+      "status": "Verified",
+      "cross_reference": "Brand Registry",
+      "qid": "",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_45",
+      "name": "Security Fence",
+      "parent_id": "P_34",
+      "edge_type": "provides",
+      "status": "Verified",
+      "cross_reference": "Brand Registry",
+      "qid": "",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_46",
+      "name": "Pillars",
+      "parent_id": "P_34",
+      "edge_type": "part_of",
+      "status": "Verified",
+      "cross_reference": "American Concrete Institute",
+      "qid": "Q37499255",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_47",
+      "name": "Monument Signs",
+      "parent_id": "P_34",
+      "edge_type": "part_of",
+      "status": "Verified",
+      "cross_reference": "American Concrete Institute",
+      "qid": "Q117188717",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_48",
+      "name": "Cielo",
+      "parent_id": "P_34",
+      "edge_type": "part_of",
+      "status": "Verified",
+      "cross_reference": "Brand Registry",
+      "qid": "Q37565151",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_49",
+      "name": "Mediterranean",
+      "parent_id": "P_34",
+      "edge_type": "part_of",
+      "status": "Verified",
+      "cross_reference": "Brand Registry",
+      "qid": "",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_50",
+      "name": "Shiplap",
+      "parent_id": "P_34",
+      "edge_type": "part_of",
+      "status": "Verified",
+      "cross_reference": "Brand Registry",
+      "qid": "Q7498008",
+      "wikipedia_url": "[URL_REDACTED]"
+    },
+    {
+      "id": "P_51",
+      "name": "Slumpstone",
+      "parent_id": "P_34",
+      "edge_type": "part_of",
+      "status": "Verified",
+      "cross_reference": "Brand Registry",
+      "qid": "",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_52",
+      "name": "Ashler",
+      "parent_id": "P_34",
+      "edge_type": "part_of",
+      "status": "Verified",
+      "cross_reference": "Brand Registry",
+      "qid": "Q26272748",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_53",
+      "name": "Stacked Brick",
+      "parent_id": "P_34",
+      "edge_type": "part_of",
+      "status": "Verified",
+      "cross_reference": "Brand Registry",
+      "qid": "",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_54",
+      "name": "Stacked Stone",
+      "parent_id": "P_34",
+      "edge_type": "part_of",
+      "status": "Verified",
+      "cross_reference": "Brand Registry",
+      "qid": "",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_55",
+      "name": "Precast Lagging Panels",
+      "parent_id": "P_34",
+      "edge_type": "provides",
+      "status": "Verified",
+      "cross_reference": "National Precast Concrete Association",
+      "qid": "",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_56",
+      "name": "Pomona, CA",
+      "parent_id": "P_05",
+      "edge_type": "is_a",
+      "status": "Verified",
+      "cross_reference": "U.S. Census Bureau",
+      "qid": "",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_57",
+      "name": "Engineers",
+      "parent_id": "P_35",
+      "edge_type": "related_to",
+      "status": "Verified",
+      "cross_reference": "American Society of Civil Engineers",
+      "qid": "Q3725354",
+      "wikipedia_url": "[URL_REDACTED])"
+    },
+    {
+      "id": "P_58",
+      "name": "Contractors",
+      "parent_id": "P_35",
+      "edge_type": "related_to",
+      "status": "Verified",
+      "cross_reference": "Associated General Contractors",
+      "qid": "Q114945164",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_59",
+      "name": "Developers",
+      "parent_id": "P_35",
+      "edge_type": "related_to",
+      "status": "Verified",
+      "cross_reference": "National Association of Home Builders",
+      "qid": "",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_60",
+      "name": "Architects",
+      "parent_id": "P_35",
+      "edge_type": "related_to",
+      "status": "Verified",
+      "cross_reference": "American Institute of Architects",
+      "qid": "Q620454",
+      "wikipedia_url": "[URL_REDACTED])"
+    },
+    {
+      "id": "P_61",
+      "name": "Homeowners",
+      "parent_id": "P_35",
+      "edge_type": "related_to",
+      "status": "Verified",
+      "cross_reference": "National Association of Home Builders",
+      "qid": "",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_62",
+      "name": "Privacy",
+      "parent_id": "P_36",
+      "edge_type": "improves",
+      "status": "Verified",
+      "cross_reference": "Centers for Disease Control and Prevention",
+      "qid": "Q188728",
+      "wikipedia_url": "[URL_REDACTED]"
+    },
+    {
+      "id": "P_63",
+      "name": "Security",
+      "parent_id": "P_36",
+      "edge_type": "improves",
+      "status": "Verified",
+      "cross_reference": "National Institute of Justice",
+      "qid": "Q64706627",
+      "wikipedia_url": ""
+    },
+    {
+      "id": "P_64",
+      "name": "Durability",
+      "parent_id": "P_36",
+      "edge_type": "improves",
+      "status": "Verified",
+      "cross_reference": "American Concrete Institute",
+      "qid": "Q10269116",
+      "wikipedia_url": "[URL_REDACTED]"
+    },
+    {
+      "id": "P_65",
+      "name": "Aesthetic Appeal",
+      "parent_id": "P_36",
+      "edge_type": "improves",
+      "status": "Verified",
+      "cross_reference": "American Society of Interior Designers",
+      "qid": "",
+      "wikipedia_url": ""
+    }
+  ],
+  "child_nodes": [
+    {
+      "id": "C_01",
+      "name": "[REDACTED_NAME] Company",
+      "parent_id": "P_01",
+      "edge_type": "provides",
+      "status": "Unverified",
+      "cross_reference": ""
+    },
+    {
+      "id": "C_02",
+      "name": "[REDACTED_NAME] Mayfield",
+      "parent_id": "P_01",
+      "edge_type": "related_to",
+      "status": "Unverified",
+      "cross_reference": ""
+    },
+    {
+      "id": "C_03",
+      "name": "[REDACTED_NAME] Mayfield",
+      "parent_id": "P_01",
+      "edge_type": "related_to",
+      "status": "Unverified",
+      "cross_reference": ""
+    },
+    {
+      "id": "C_04",
+      "name": "Vince Lee",
+      "parent_id": "P_01",
+      "edge_type": "related_to",
+      "status": "Unverified",
+      "cross_reference": ""
+    },
+    {
+      "id": "C_05",
+      "name": "Ricky Palacios",
+      "parent_id": "P_01",
+      "edge_type": "related_to",
+      "status": "Unverified",
+      "cross_reference": ""
+    },
+    {
+      "id": "C_06",
+      "name": "insulation replacement",
+      "parent_id": "P_01",
+      "edge_type": "addresses",
+      "status": "Unverified",
+      "cross_reference": ""
+    },
+    {
+      "id": "C_07",
+      "name": "BLOCKCRETETM SMOOTH STONE",
+      "parent_id": "P_02",
+      "edge_type": "provides",
+      "status": "Unverified",
+      "cross_reference": ""
+    },
+    {
+      "id": "C_08",
+      "name": "masonry block wall",
+      "parent_id": "P_02",
+      "edge_type": "part_of",
+      "status": "Unverified",
+      "cross_reference": ""
+    },
+    {
+      "id": "C_09",
+      "name": "fencing system",
+      "parent_id": "P_02",
+      "edge_type": "related_to",
+      "status": "Unverified",
+      "cross_reference": ""
+    },
+    {
+      "id": "C_10",
+      "name": "hardiness",
+      "parent_id": "P_02",
+      "edge_type": "improves",
+      "status": "Unverified",
+      "cross_reference": ""
+    },
+    {
+      "id": "C_11",
+      "name": "longevity",
+      "parent_id": "P_02",
+      "edge_type": "improves",
+      "status": "Unverified",
+      "cross_reference": ""
+    }
+  ]
+}

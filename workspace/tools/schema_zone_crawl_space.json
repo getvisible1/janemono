@@ -1,0 +1,1088 @@
+{
+  "type": "single_page_entity_analysis",
+  "target_url": "https://www.[REDACTED_NAME]company.com/services/crawl-space-insulation/",
+  "credits_remaining": 145,
+  "entity_count": 135,
+  "entities": [
+    {
+      "entity": "Building insulation",
+      "count": 67,
+      "type": "Thing",
+      "relevance": "80%",
+      "relevance_pct": 80.0,
+      "related_words": "insulation"
+    },
+    {
+      "entity": "Attic",
+      "count": 67,
+      "type": "Thing",
+      "relevance": "47%",
+      "relevance_pct": 47.0,
+      "related_words": "attic / attics"
+    },
+    {
+      "entity": "Google",
+      "count": 42,
+      "type": "Organization",
+      "relevance": "21%",
+      "relevance_pct": 21.0,
+      "related_words": "google"
+    },
+    {
+      "entity": "Crawl space",
+      "count": 34,
+      "type": "Thing",
+      "relevance": "100%",
+      "relevance_pct": 100.0,
+      "related_words": "crawlspace / crawlspaces / crawl spaces / crawl space"
+    },
+    {
+      "entity": "Rodent",
+      "count": 16,
+      "type": "Thing",
+      "relevance": "16%",
+      "relevance_pct": 16.0,
+      "related_words": "rodent / rodents"
+    },
+    {
+      "entity": "Inspection",
+      "count": 11,
+      "type": "Thing",
+      "relevance": "25%",
+      "relevance_pct": 25.0,
+      "related_words": "inspection"
+    },
+    {
+      "entity": "Space",
+      "count": 10,
+      "type": "Thing",
+      "relevance": "8%",
+      "relevance_pct": 8.0,
+      "related_words": "space"
+    },
+    {
+      "entity": "Warranty",
+      "count": 10,
+      "type": "Thing",
+      "relevance": "17%",
+      "relevance_pct": 17.0,
+      "related_words": "warranty"
+    },
+    {
+      "entity": "Heating, ventilation, and air conditioning",
+      "count": 8,
+      "type": "Thing",
+      "relevance": "71%",
+      "relevance_pct": 71.0,
+      "related_words": "hvac system / hvac / heater / heating and cooling"
+    },
+    {
+      "entity": "Rat",
+      "count": 8,
+      "type": "Thing",
+      "relevance": "19%",
+      "relevance_pct": 19.0,
+      "related_words": "rats / rat"
+    },
+    {
+      "entity": "Temperature",
+      "count": 6,
+      "type": "Thing",
+      "relevance": "32%",
+      "relevance_pct": 32.0,
+      "related_words": "temperatures / temperature"
+    },
+    {
+      "entity": "California",
+      "count": 6,
+      "type": "Place",
+      "relevance": "21%",
+      "relevance_pct": 21.0,
+      "related_words": "california"
+    },
+    {
+      "entity": "Heat",
+      "count": 6,
+      "type": "Thing",
+      "relevance": "18%",
+      "relevance_pct": 18.0,
+      "related_words": "heat"
+    },
+    {
+      "entity": "Foam",
+      "count": 5,
+      "type": "Thing",
+      "relevance": "22%",
+      "relevance_pct": 22.0,
+      "related_words": "foam"
+    },
+    {
+      "entity": "Dust",
+      "count": 5,
+      "type": "Thing",
+      "relevance": "8%",
+      "relevance_pct": 8.0,
+      "related_words": "dust / dust control"
+    },
+    {
+      "entity": "Mold",
+      "count": 4,
+      "type": "Thing",
+      "relevance": "37%",
+      "relevance_pct": 37.0,
+      "related_words": "mold"
+    },
+    {
+      "entity": "Vapor",
+      "count": 4,
+      "type": "Thing",
+      "relevance": "2%",
+      "relevance_pct": 2.0,
+      "related_words": "vapor"
+    },
+    {
+      "entity": "Vapor barrier",
+      "count": 4,
+      "type": "Thing",
+      "relevance": "24%",
+      "relevance_pct": 24.0,
+      "related_words": "vapor barrier / vapor barriers"
+    },
+    {
+      "entity": "Plastic",
+      "count": 4,
+      "type": "Thing",
+      "relevance": "9%",
+      "relevance_pct": 9.0,
+      "related_words": "plastic"
+    },
+    {
+      "entity": "Spray foam",
+      "count": 3,
+      "type": "Thing",
+      "relevance": "68%",
+      "relevance_pct": 68.0,
+      "related_words": "spray foam insulation / spray foam"
+    },
+    {
+      "entity": "San Diego",
+      "count": 3,
+      "type": "Place",
+      "relevance": "10%",
+      "relevance_pct": 10.0,
+      "related_words": "san diego"
+    },
+    {
+      "entity": "Indoor air quality",
+      "count": 3,
+      "type": "Thing",
+      "relevance": "68%",
+      "relevance_pct": 68.0,
+      "related_words": "indoor air quality / indoor air"
+    },
+    {
+      "entity": "Energy",
+      "count": 3,
+      "type": "Thing",
+      "relevance": "24%",
+      "relevance_pct": 24.0,
+      "related_words": "energy"
+    },
+    {
+      "entity": "Customer",
+      "count": 3,
+      "type": "Thing",
+      "relevance": "7%",
+      "relevance_pct": 7.0,
+      "related_words": "customer"
+    },
+    {
+      "entity": "Moisture",
+      "count": 3,
+      "type": "Thing",
+      "relevance": "5%",
+      "relevance_pct": 5.0,
+      "related_words": "moisture"
+    },
+    {
+      "entity": "Infestation",
+      "count": 3,
+      "type": "Thing",
+      "relevance": "0%",
+      "relevance_pct": 0.0,
+      "related_words": "infestation / infestations"
+    },
+    {
+      "entity": "Nice",
+      "count": 3,
+      "type": "Place",
+      "relevance": "5%",
+      "relevance_pct": 5.0,
+      "related_words": "nice"
+    },
+    {
+      "entity": "Customer service",
+      "count": 3,
+      "type": "Thing",
+      "relevance": "21%",
+      "relevance_pct": 21.0,
+      "related_words": "customer service"
+    },
+    {
+      "entity": "Jordan",
+      "count": 3,
+      "type": "Place",
+      "relevance": "8%",
+      "relevance_pct": 8.0,
+      "related_words": "jordan"
+    },
+    {
+      "entity": "Nothing",
+      "count": 3,
+      "type": "Thing",
+      "relevance": "16%",
+      "relevance_pct": 16.0,
+      "related_words": "nothing"
+    },
+    {
+      "entity": "Orange County, California",
+      "count": 2,
+      "type": "Place",
+      "relevance": "10%",
+      "relevance_pct": 10.0,
+      "related_words": "orange county"
+    },
+    {
+      "entity": "Academy Awards",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "8%",
+      "relevance_pct": 8.0,
+      "related_words": "oscar"
+    },
+    {
+      "entity": "Air pollution",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "37%",
+      "relevance_pct": 37.0,
+      "related_words": "air quality"
+    },
+    {
+      "entity": "Gable",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "9%",
+      "relevance_pct": 9.0,
+      "related_words": "gable"
+    },
+    {
+      "entity": "Duct (flow)",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "43%",
+      "relevance_pct": 43.0,
+      "related_words": "air duct / ducts"
+    },
+    {
+      "entity": "Roof",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "31%",
+      "relevance_pct": 31.0,
+      "related_words": "roof"
+    },
+    {
+      "entity": "Pest (organism)",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "35%",
+      "relevance_pct": 35.0,
+      "related_words": "pest"
+    },
+    {
+      "entity": "Fiberglass",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "36%",
+      "relevance_pct": 36.0,
+      "related_words": "fiberglass"
+    },
+    {
+      "entity": "Wood",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "29%",
+      "relevance_pct": 29.0,
+      "related_words": "wood"
+    },
+    {
+      "entity": "Jesus",
+      "count": 2,
+      "type": "Person",
+      "relevance": "17%",
+      "relevance_pct": 17.0,
+      "related_words": "jesus"
+    },
+    {
+      "entity": "Bathroom",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "8%",
+      "relevance_pct": 8.0,
+      "related_words": "bathroom"
+    },
+    {
+      "entity": "Building code",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "42%",
+      "relevance_pct": 42.0,
+      "related_words": "building standards / building codes"
+    },
+    {
+      "entity": "California Green Building Standards Code",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "27%",
+      "relevance_pct": 27.0,
+      "related_words": "california green building standards code / california green building standards code (calgreen)"
+    },
+    {
+      "entity": "Wall",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "53%",
+      "relevance_pct": 53.0,
+      "related_words": "walls / wall"
+    },
+    {
+      "entity": "Climate",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "18%",
+      "relevance_pct": 18.0,
+      "related_words": "climate"
+    },
+    {
+      "entity": "Furnace (central heating)",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "28%",
+      "relevance_pct": 28.0,
+      "related_words": "furnace"
+    },
+    {
+      "entity": "Information",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "26%",
+      "relevance_pct": 26.0,
+      "related_words": "information"
+    },
+    {
+      "entity": "Price",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "16%",
+      "relevance_pct": 16.0,
+      "related_words": "price"
+    },
+    {
+      "entity": "Money",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "12%",
+      "relevance_pct": 12.0,
+      "related_words": "money"
+    },
+    {
+      "entity": "Bit",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "4%",
+      "relevance_pct": 4.0,
+      "related_words": "bit"
+    },
+    {
+      "entity": "Communication",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "19%",
+      "relevance_pct": 19.0,
+      "related_words": "communication"
+    },
+    {
+      "entity": "Evaluation",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "34%",
+      "relevance_pct": 34.0,
+      "related_words": "evaluation"
+    },
+    {
+      "entity": "Email",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "31%",
+      "relevance_pct": 31.0,
+      "related_words": "email"
+    },
+    {
+      "entity": "Basement",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "45%",
+      "relevance_pct": 45.0,
+      "related_words": "basements / basement"
+    },
+    {
+      "entity": "Washington (state)",
+      "count": 2,
+      "type": "Place",
+      "relevance": "16%",
+      "relevance_pct": 16.0,
+      "related_words": "washington"
+    },
+    {
+      "entity": "Allergy",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "34%",
+      "relevance_pct": 34.0,
+      "related_words": "allergy"
+    },
+    {
+      "entity": "Joist",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "37%",
+      "relevance_pct": 37.0,
+      "related_words": "joists"
+    },
+    {
+      "entity": "Beam (nautical)",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "4%",
+      "relevance_pct": 4.0,
+      "related_words": "beams"
+    },
+    {
+      "entity": "Company",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "4%",
+      "relevance_pct": 4.0,
+      "related_words": "company"
+    },
+    {
+      "entity": "Building insulation material",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "89%",
+      "relevance_pct": 89.0,
+      "related_words": "foam insulation"
+    },
+    {
+      "entity": "Water",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "32%",
+      "relevance_pct": 32.0,
+      "related_words": "water"
+    },
+    {
+      "entity": "Cellulose",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "4%",
+      "relevance_pct": 4.0,
+      "related_words": "cellulose"
+    },
+    {
+      "entity": "Wallet",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "4%",
+      "relevance_pct": 4.0,
+      "related_words": "wallet"
+    },
+    {
+      "entity": "Remote control",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "15%",
+      "relevance_pct": 15.0,
+      "related_words": "remote control"
+    },
+    {
+      "entity": "Construction",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "16%",
+      "relevance_pct": 16.0,
+      "related_words": "construction"
+    },
+    {
+      "entity": "Spore",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "6%",
+      "relevance_pct": 6.0,
+      "related_words": "spores"
+    },
+    {
+      "entity": "Radon",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "33%",
+      "relevance_pct": 33.0,
+      "related_words": "radon"
+    },
+    {
+      "entity": "Allergen",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "37%",
+      "relevance_pct": 37.0,
+      "related_words": "allergens"
+    },
+    {
+      "entity": "Spider",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "21%",
+      "relevance_pct": 21.0,
+      "related_words": "spiders"
+    },
+    {
+      "entity": "Radiant barrier",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "55%",
+      "relevance_pct": 55.0,
+      "related_words": "radiant barrier"
+    },
+    {
+      "entity": "Insect",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "19%",
+      "relevance_pct": 19.0,
+      "related_words": "insects"
+    },
+    {
+      "entity": "Humidity",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "47%",
+      "relevance_pct": 47.0,
+      "related_words": "humidity"
+    },
+    {
+      "entity": "Condensation",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "28%",
+      "relevance_pct": 28.0,
+      "related_words": "condensation"
+    },
+    {
+      "entity": "Wood-decay fungus",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "20%",
+      "relevance_pct": 20.0,
+      "related_words": "wood rot"
+    },
+    {
+      "entity": "Fire safety",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "36%",
+      "relevance_pct": 36.0,
+      "related_words": "fire safety"
+    },
+    {
+      "entity": "Johns Manville",
+      "count": 1,
+      "type": "Organization",
+      "relevance": "26%",
+      "relevance_pct": 26.0,
+      "related_words": "johns manville"
+    },
+    {
+      "entity": "CertainTeed",
+      "count": 1,
+      "type": "Organization",
+      "relevance": "5%",
+      "relevance_pct": 5.0,
+      "related_words": "certainteed"
+    },
+    {
+      "entity": "Sanitation",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "11%",
+      "relevance_pct": 11.0,
+      "related_words": "sanitation"
+    },
+    {
+      "entity": "California Energy Code",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "11%",
+      "relevance_pct": 11.0,
+      "related_words": "california energy code"
+    },
+    {
+      "entity": "Raised floor",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "46%",
+      "relevance_pct": 46.0,
+      "related_words": "raised floor"
+    },
+    {
+      "entity": "Floor",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "41%",
+      "relevance_pct": 41.0,
+      "related_words": "floor"
+    },
+    {
+      "entity": "Green building",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "50%",
+      "relevance_pct": 50.0,
+      "related_words": "green building"
+    },
+    {
+      "entity": "R-value (insulation)",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "84%",
+      "relevance_pct": 84.0,
+      "related_words": "r-values"
+    },
+    {
+      "entity": "Village",
+      "count": 1,
+      "type": "Place",
+      "relevance": "8%",
+      "relevance_pct": 8.0,
+      "related_words": "uli"
+    },
+    {
+      "entity": "Israel",
+      "count": 1,
+      "type": "Place",
+      "relevance": "12%",
+      "relevance_pct": 12.0,
+      "related_words": "israel"
+    },
+    {
+      "entity": "Köppen climate classification",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "16%",
+      "relevance_pct": 16.0,
+      "related_words": "climate zones"
+    },
+    {
+      "entity": "Heat transfer",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "23%",
+      "relevance_pct": 23.0,
+      "related_words": "heat loss"
+    },
+    {
+      "entity": "Toe",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "1%",
+      "relevance_pct": 1.0,
+      "related_words": "toe"
+    },
+    {
+      "entity": "Electrician",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "23%",
+      "relevance_pct": 23.0,
+      "related_words": "electrician"
+    },
+    {
+      "entity": "Truss",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "12%",
+      "relevance_pct": 12.0,
+      "related_words": "trusses"
+    },
+    {
+      "entity": "Door",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "21%",
+      "relevance_pct": 21.0,
+      "related_words": "door"
+    },
+    {
+      "entity": "Stairs",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "16%",
+      "relevance_pct": 16.0,
+      "related_words": "stairs"
+    },
+    {
+      "entity": "Soil",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "11%",
+      "relevance_pct": 11.0,
+      "related_words": "dirt"
+    },
+    {
+      "entity": "Kearny Mesa, San Diego",
+      "count": 1,
+      "type": "Place",
+      "relevance": "0%",
+      "relevance_pct": 0.0,
+      "related_words": "kearny mesa"
+    },
+    {
+      "entity": "Pricing",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "18%",
+      "relevance_pct": 18.0,
+      "related_words": "pricing"
+    },
+    {
+      "entity": "Chief executive officer",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "11%",
+      "relevance_pct": 11.0,
+      "related_words": "ceo"
+    },
+    {
+      "entity": "Holism",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "11%",
+      "relevance_pct": 11.0,
+      "related_words": "holistic approach"
+    },
+    {
+      "entity": "Efficient energy use",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "31%",
+      "relevance_pct": 31.0,
+      "related_words": "energy efficiency"
+    },
+    {
+      "entity": "Vault (architecture)",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "9%",
+      "relevance_pct": 9.0,
+      "related_words": "vaulted ceilings"
+    },
+    {
+      "entity": "Ceiling",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "26%",
+      "relevance_pct": 26.0,
+      "related_words": "ceilings"
+    },
+    {
+      "entity": "Estimator",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "15%",
+      "relevance_pct": 15.0,
+      "related_words": "estimator"
+    },
+    {
+      "entity": "Disinfectant",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "30%",
+      "relevance_pct": 30.0,
+      "related_words": "disinfecting"
+    },
+    {
+      "entity": "Electrical wiring",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "37%",
+      "relevance_pct": 37.0,
+      "related_words": "wiring"
+    },
+    {
+      "entity": "Premises",
+      "count": 1,
+      "type": "Place",
+      "relevance": "7%",
+      "relevance_pct": 7.0,
+      "related_words": "premises"
+    },
+    {
+      "entity": "Split-level home",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "24%",
+      "relevance_pct": 24.0,
+      "related_words": "split level home"
+    },
+    {
+      "entity": "Quality control",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "12%",
+      "relevance_pct": 12.0,
+      "related_words": "quality control"
+    },
+    {
+      "entity": "Teamwork",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "17%",
+      "relevance_pct": 17.0,
+      "related_words": "teamwork"
+    },
+    {
+      "entity": "Payment",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "3%",
+      "relevance_pct": 3.0,
+      "related_words": "payment"
+    },
+    {
+      "entity": "Lead",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "21%",
+      "relevance_pct": 21.0,
+      "related_words": "lead"
+    },
+    {
+      "entity": "Gratitude",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "18%",
+      "relevance_pct": 18.0,
+      "related_words": "gratitude"
+    },
+    {
+      "entity": "Profession",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "11%",
+      "relevance_pct": 11.0,
+      "related_words": "profession"
+    },
+    {
+      "entity": "Health",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "31%",
+      "relevance_pct": 31.0,
+      "related_words": "health"
+    },
+    {
+      "entity": "Personal protective equipment",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "40%",
+      "relevance_pct": 40.0,
+      "related_words": "protective gear"
+    },
+    {
+      "entity": "Budget",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "17%",
+      "relevance_pct": 17.0,
+      "related_words": "budget"
+    },
+    {
+      "entity": "Pleasure",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "24%",
+      "relevance_pct": 24.0,
+      "related_words": "pleasure"
+    },
+    {
+      "entity": "Evidence",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "20%",
+      "relevance_pct": 20.0,
+      "related_words": "evidence"
+    },
+    {
+      "entity": "Burrow",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "18%",
+      "relevance_pct": 18.0,
+      "related_words": "burrows"
+    },
+    {
+      "entity": "Termite",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "15%",
+      "relevance_pct": 15.0,
+      "related_words": "termite"
+    },
+    {
+      "entity": "Debris",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "12%",
+      "relevance_pct": 12.0,
+      "related_words": "debris"
+    },
+    {
+      "entity": "Craigslist",
+      "count": 1,
+      "type": "Organization",
+      "relevance": "8%",
+      "relevance_pct": 8.0,
+      "related_words": "craigslist"
+    },
+    {
+      "entity": "Hour",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "8%",
+      "relevance_pct": 8.0,
+      "related_words": "hour"
+    },
+    {
+      "entity": "Townhouse",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "5%",
+      "relevance_pct": 5.0,
+      "related_words": "townhome"
+    },
+    {
+      "entity": "Yelp",
+      "count": 1,
+      "type": "Organization",
+      "relevance": "10%",
+      "relevance_pct": 10.0,
+      "related_words": "yelp"
+    },
+    {
+      "entity": "San Diego Gas & Electric",
+      "count": 1,
+      "type": "Organization",
+      "relevance": "4%",
+      "relevance_pct": 4.0,
+      "related_words": "sdg&e"
+    },
+    {
+      "entity": "Fascism",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "9%",
+      "relevance_pct": 9.0,
+      "related_words": "fascism"
+    },
+    {
+      "entity": "Message",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "1%",
+      "relevance_pct": 1.0,
+      "related_words": "message"
+    },
+    {
+      "entity": "Apartment",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "24%",
+      "relevance_pct": 24.0,
+      "related_words": "apartment"
+    },
+    {
+      "entity": "Cost–benefit analysis",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "16%",
+      "relevance_pct": 16.0,
+      "related_words": "cost/benefit"
+    },
+    {
+      "entity": "Raccoon",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "10%",
+      "relevance_pct": 10.0,
+      "related_words": "raccoons"
+    },
+    {
+      "entity": "Drywall",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "21%",
+      "relevance_pct": 21.0,
+      "related_words": "drywall"
+    },
+    {
+      "entity": "God",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "8%",
+      "relevance_pct": 8.0,
+      "related_words": "god"
+    },
+    {
+      "entity": "Mouse",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "21%",
+      "relevance_pct": 21.0,
+      "related_words": "mice"
+    },
+    {
+      "entity": "Investment",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "7%",
+      "relevance_pct": 7.0,
+      "related_words": "investment"
+    },
+    {
+      "entity": "Southern California",
+      "count": 1,
+      "type": "Place",
+      "relevance": "15%",
+      "relevance_pct": 15.0,
+      "related_words": "southern california"
+    },
+    {
+      "entity": "Instagram",
+      "count": 1,
+      "type": "Organization",
+      "relevance": "26%",
+      "relevance_pct": 26.0,
+      "related_words": "instagram"
+    }
+  ]
+}

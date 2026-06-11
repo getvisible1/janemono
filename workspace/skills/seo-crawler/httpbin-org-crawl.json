@@ -1,0 +1,366 @@
+{
+  "domain": "httpbin.org",
+  "base_url": "[URL_REDACTED]",
+  "crawl_date": "2026-03-25T13:51:22.520343",
+  "max_pages": 2,
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+  "ssl": {
+    "valid": true,
+    "issuer": {
+      "countryName": "US",
+      "organizationName": "Amazon",
+      "commonName": "Amazon RSA 2048 M03"
+    },
+    "subject": {
+      "commonName": "httpbin.org"
+    },
+    "expires": "Aug 17 23:59:59 2026 GMT",
+    "san": [
+      "httpbin.org",
+      "*.httpbin.org"
+    ]
+  },
+  "http_redirect": {
+    "redirects_to_https": false,
+    "final_url": "[URL_REDACTED]",
+    "status": 200
+  },
+  "robots_txt": {
+    "found": true,
+    "status": 200,
+    "content": "User-agent: *\nDisallow: /deny\n",
+    "has_sitemap": false,
+    "has_disallow": true
+  },
+  "sitemap": {
+    "found": false,
+    "error": "Status 404",
+    "urls": []
+  },
+  "url_categories": {},
+  "pages": [
+    {
+      "url": "[URL_REDACTED]",
+      "status": 200,
+      "response_time_s": 0.152,
+      "size_bytes": 9593,
+      "error": null,
+      "content_type": "text/html; charset=utf-8",
+      "is_html": true,
+      "title": "httpbin.org",
+      "title_length": 11,
+      "title_pixel_width": null,
+      "meta_description": "",
+      "meta_description_length": 0,
+      "meta_robots": "",
+      "indexable": true,
+      "is_nofollow": false,
+      "is_noindex": false,
+      "index_status": "indexable",
+      "canonical": null,
+      "self_referencing_canonical": false,
+      "h1s": [],
+      "h1_count": 0,
+      "h2s": [
+        "httpbin.org 0.9.2",
+        "Other Utilities"
+      ],
+      "h2_count": 2,
+      "h3s": [],
+      "h3_count": 0,
+      "h4s": [],
+      "h4_count": 0,
+      "heading_sequence": [
+        {
+          "level": "h2",
+          "text": "httpbin.org 0.9.2"
+        },
+        {
+          "level": "h2",
+          "text": "Other Utilities"
+        }
+      ],
+      "word_count": 45,
+      "body_text": "httpbin.org httpbin.org 0.9.2 [ Base URL: httpbin.org/ ] A simple HTTP Request & Response Service. Run locally: $ docker run -p 80:80 kennethreitz/httpbin the developer - Website Send email to the developer [Powered by Flasgger ] Other Utilities HTML form that posts to /post /forms/post",
+      "paragraphs": [
+        "A simple HTTP Request & Response Service. Run locally: $ docker run -p 80:80 kennethreitz/httpbin"
+      ],
+      "paragraph_count": 1,
+      "sections": [
+        {
+          "h2": "httpbin.org 0.9.2",
+          "paragraphs": [
+            "A simple HTTP Request & Response Service. Run locally: $ docker run -p 80:80 kennethreitz/httpbin"
+          ]
+        },
+        {
+          "h2": "Other Utilities",
+          "paragraphs": []
+        }
+      ],
+      "text_ratio": 3.0,
+      "avg_words_per_sentence": 6.4,
+      "internal_links": [
+        {
+          "url": "[URL_REDACTED]",
+          "anchors": [
+            "HTML form"
+          ],
+          "nofollow": false,
+          "rels": [],
+          "locations": [
+            "body"
+          ]
+        }
+      ],
+      "internal_links_count": 1,
+      "unique_internal_links": 1,
+      "placeholder_links_count": 0,
+      "contact_links": [
+        {
+          "url": "mailto:[EMAIL_REDACTED]",
+          "anchor": "Send email to the developer",
+          "rel": "",
+          "nofollow": false,
+          "location": "body"
+        }
+      ],
+      "contact_links_count": 1,
+      "external_links": [
+        {
+          "url": "[URL_REDACTED]",
+          "anchors": [],
+          "nofollow": false,
+          "rels": [],
+          "locations": [
+            "body"
+          ]
+        },
+        {
+          "url": "[URL_REDACTED]",
+          "anchors": [
+            "the developer - Website"
+          ],
+          "nofollow": false,
+          "rels": [],
+          "locations": [
+            "body"
+          ]
+        },
+        {
+          "url": "[URL_REDACTED]",
+          "anchors": [
+            "Flasgger"
+          ],
+          "nofollow": false,
+          "rels": [],
+          "locations": [
+            "body"
+          ]
+        }
+      ],
+      "external_links_count": 3,
+      "nofollow_links_count": 0,
+      "images": [],
+      "images_count": 0,
+      "images_missing_alt": 0,
+      "images_missing_dimensions": 0,
+      "images_resolved_dimensions": 0,
+      "images_lazy_loaded": 0,
+      "json_ld": [],
+      "schema_types": [],
+      "og_tags": {},
+      "has_og_image": false,
+      "has_og_description": false,
+      "hreflang": [],
+      "hreflang_count": 0,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-frame-options": "",
+        "x-content-type-options": "",
+        "x-xss-protection": "",
+        "strict-transport-security": "",
+        "content-security-policy": "",
+        "referrer-policy": "",
+        "server": "gunicorn/19.9.0",
+        "cache-control": ""
+      },
+      "scripts_count": 3,
+      "stylesheets_count": 2
+    },
+    {
+      "url": "[URL_REDACTED]",
+      "status": 200,
+      "response_time_s": 0.157,
+      "size_bytes": 1397,
+      "error": null,
+      "content_type": "text/html; charset=utf-8",
+      "is_html": true,
+      "title": "",
+      "title_length": 0,
+      "title_pixel_width": null,
+      "meta_description": "",
+      "meta_description_length": 0,
+      "meta_robots": "",
+      "indexable": true,
+      "is_nofollow": false,
+      "is_noindex": false,
+      "index_status": "indexable",
+      "canonical": null,
+      "self_referencing_canonical": false,
+      "h1s": [],
+      "h1_count": 0,
+      "h2s": [],
+      "h2_count": 0,
+      "h3s": [],
+      "h3_count": 0,
+      "h4s": [],
+      "h4_count": 0,
+      "heading_sequence": [],
+      "word_count": 24,
+      "body_text": "Customer name: Telephone: E-mail address: Pizza Size Small Medium Large Pizza Toppings Bacon Extra Cheese Onion Mushroom Preferred delivery time: Delivery instructions: Submit order",
+      "paragraphs": [
+        "Preferred delivery time:",
+        "Delivery instructions:"
+      ],
+      "paragraph_count": 2,
+      "sections": [
+        {
+          "h2": "__intro__",
+          "paragraphs": [
+            "Preferred delivery time:",
+            "Delivery instructions:"
+          ]
+        }
+      ],
+      "text_ratio": 13.0,
+      "avg_words_per_sentence": 24.0,
+      "internal_links": [],
+      "internal_links_count": 0,
+      "unique_internal_links": 0,
+      "placeholder_links_count": 0,
+      "contact_links": [],
+      "contact_links_count": 0,
+      "external_links": [],
+      "external_links_count": 0,
+      "nofollow_links_count": 0,
+      "images": [],
+      "images_count": 0,
+      "images_missing_alt": 0,
+      "images_missing_dimensions": 0,
+      "images_resolved_dimensions": 0,
+      "images_lazy_loaded": 0,
+      "json_ld": [],
+      "schema_types": [],
+      "og_tags": {},
+      "has_og_image": false,
+      "has_og_description": false,
+      "hreflang": [],
+      "hreflang_count": 0,
+      "headers": {
+        "content-type": "text/html; charset=utf-8",
+        "x-frame-options": "",
+        "x-content-type-options": "",
+        "x-xss-protection": "",
+        "strict-transport-security": "",
+        "content-security-policy": "",
+        "referrer-policy": "",
+        "server": "gunicorn/19.9.0",
+        "cache-control": ""
+      },
+      "scripts_count": 0,
+      "stylesheets_count": 0
+    }
+  ],
+  "crawl_stats": {
+    "total_discovered": 2,
+    "sitemap_urls": 0,
+    "crawled": 2,
+    "sitemap_only_pages": 0
+  },
+  "duplicates": {
+    "duplicate_titles": {},
+    "duplicate_meta_descriptions": {},
+    "duplicate_h1s": {}
+  },
+  "bloat_detection": {
+    "patterns_found": {},
+    "bloat_detected": false,
+    "bloat_urls": []
+  },
+  "summary": {
+    "pages_crawled": 2,
+    "pages_ok": 2,
+    "pages_error": 0,
+    "pages_redirected": 0,
+    "redirect_analysis": {
+      "total_redirecting": 0,
+      "severity_counts": {
+        "ok": 0,
+        "warning": 0,
+        "critical": 0
+      },
+      "loops_detected": 0,
+      "mixed_type_chains": 0,
+      "has_302_chains": 0,
+      "chains_by_hops": {},
+      "patterns_found": [],
+      "high_equity_risk": [],
+      "all_chains": []
+    },
+    "index_status": {
+      "indexable": 2,
+      "noindex": 0,
+      "nofollow": 0,
+      "blocked_by_robots": 0,
+      "non_200": 0,
+      "redirected": 0
+    },
+    "pages_analysable": 2,
+    "avg_response_time": 0.154,
+    "avg_word_count": 34,
+    "avg_text_ratio": 8.0,
+    "total_word_count": 69,
+    "thin_content_pages": 2,
+    "thin_content_urls": [
+      {
+        "url": "[URL_REDACTED]",
+        "word_count": 45
+      },
+      {
+        "url": "[URL_REDACTED]",
+        "word_count": 24
+      }
+    ],
+    "pages_missing_h1": 2,
+    "pages_multiple_h1": 0,
+    "pages_missing_title": 1,
+    "pages_long_title": 0,
+    "pages_short_title": 1,
+    "pages_missing_meta_desc": 2,
+    "pages_long_meta_desc": 0,
+    "pages_short_meta_desc": 0,
+    "pages_missing_canonical": 2,
+    "pages_noindex": 0,
+    "duplicate_titles": 0,
+    "duplicate_meta_descriptions": 0,
+    "duplicate_h1s": 0,
+    "total_images": 0,
+    "images_missing_alt": 0,
+    "images_missing_dimensions": 0,
+    "images_resolved_dimensions": 0,
+    "images_lazy_loaded": 0,
+    "avg_internal_links": 0,
+    "avg_external_links": 2,
+    "total_nofollow_links": 0,
+    "pages_with_schema": 0,
+    "pages_without_schema": 2,
+    "schema_types_found": [],
+    "security_headers": {
+      "hsts": 0,
+      "x_frame_options": 0,
+      "x_content_type": 0,
+      "csp": 0
+    }
+  }
+}

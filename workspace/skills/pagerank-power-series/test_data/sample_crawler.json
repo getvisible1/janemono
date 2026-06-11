@@ -1,0 +1,45 @@
+{
+  "domain": "example.com",
+  "base_url": "[URL_REDACTED]",
+  "crawl_date": "2024-01-15T10:30:00.000000",
+  "max_pages": 5,
+  "pages": [
+    {
+      "url": "[URL_REDACTED]",
+      "status": 200,
+      "internal_links": [
+        "[URL_REDACTED]",
+        "[URL_REDACTED]",
+        "[URL_REDACTED]"
+      ]
+    },
+    {
+      "url": "[URL_REDACTED]",
+      "status": 200,
+      "internal_links": [
+        "[URL_REDACTED]",
+        "[URL_REDACTED]"
+      ]
+    },
+    {
+      "url": "[URL_REDACTED]",
+      "status": 200,
+      "internal_links": [
+        "[URL_REDACTED]",
+        "[URL_REDACTED]"
+      ]
+    },
+    {
+      "url": "[URL_REDACTED]",
+      "status": 200,
+      "internal_links": []
+    },
+    {
+      "url": "[URL_REDACTED]",
+      "status": 200,
+      "internal_links": [
+        "[URL_REDACTED]"
+      ]
+    }
+  ]
+}

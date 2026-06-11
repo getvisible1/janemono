@@ -1,0 +1,659 @@
+{
+  "type": "single_page_entity_analysis",
+  "url": "[URL_REDACTED]",
+  "word_count": 1384,
+  "total_raw_entities": 360,
+  "entity_count": 65,
+  "entities": [
+    {
+      "entity": "FIRMS",
+      "wikipedia_url": "[URL_REDACTED]",
+      "count": 14,
+      "type": "Organization",
+      "relevance": "100%",
+      "relevance_pct": 100.0,
+      "related_words": "firms",
+      "qid": ""
+    },
+    {
+      "entity": "clients",
+      "wikipedia_url": "",
+      "count": 8,
+      "type": "Person",
+      "relevance": "75%",
+      "relevance_pct": 75.0,
+      "related_words": "clients",
+      "qid": ""
+    },
+    {
+      "entity": "firm",
+      "wikipedia_url": "",
+      "count": 6,
+      "type": "Organization",
+      "relevance": "37%",
+      "relevance_pct": 37.0,
+      "related_words": "firm",
+      "qid": ""
+    },
+    {
+      "entity": "Law Firm Consulting",
+      "wikipedia_url": "",
+      "count": 5,
+      "type": "Organization",
+      "relevance": "77%",
+      "relevance_pct": 77.0,
+      "related_words": "law firm consulting",
+      "qid": ""
+    },
+    {
+      "entity": "law firms",
+      "wikipedia_url": "",
+      "count": 5,
+      "type": "Organization",
+      "relevance": "56%",
+      "relevance_pct": 56.0,
+      "related_words": "law firms",
+      "qid": ""
+    },
+    {
+      "entity": "culture",
+      "wikipedia_url": "",
+      "count": 4,
+      "type": "Thing",
+      "relevance": "38%",
+      "relevance_pct": 38.0,
+      "related_words": "culture",
+      "qid": ""
+    },
+    {
+      "entity": "Coaching",
+      "wikipedia_url": "",
+      "count": 4,
+      "type": "Thing",
+      "relevance": "25%",
+      "relevance_pct": 25.0,
+      "related_words": "coaching",
+      "qid": ""
+    },
+    {
+      "entity": "growth",
+      "wikipedia_url": "",
+      "count": 4,
+      "type": "Thing",
+      "relevance": "23%",
+      "relevance_pct": 23.0,
+      "related_words": "growth",
+      "qid": ""
+    },
+    {
+      "entity": "law firm",
+      "wikipedia_url": "",
+      "count": 3,
+      "type": "Organization",
+      "relevance": "56%",
+      "relevance_pct": 56.0,
+      "related_words": "law firm",
+      "qid": ""
+    },
+    {
+      "entity": "Consulting",
+      "wikipedia_url": "",
+      "count": 3,
+      "type": "Thing",
+      "relevance": "41%",
+      "relevance_pct": 41.0,
+      "related_words": "consulting",
+      "qid": ""
+    },
+    {
+      "entity": "Lawyer",
+      "wikipedia_url": "[URL_REDACTED]",
+      "count": 3,
+      "type": "Person",
+      "relevance": "35%",
+      "relevance_pct": 35.0,
+      "related_words": "lawyer",
+      "qid": ""
+    },
+    {
+      "entity": "operations",
+      "wikipedia_url": "",
+      "count": 3,
+      "type": "Thing",
+      "relevance": "30%",
+      "relevance_pct": 30.0,
+      "related_words": "operations",
+      "qid": ""
+    },
+    {
+      "entity": "Leaders",
+      "wikipedia_url": "",
+      "count": 3,
+      "type": "Person",
+      "relevance": "23%",
+      "relevance_pct": 23.0,
+      "related_words": "leaders",
+      "qid": ""
+    },
+    {
+      "entity": "business development",
+      "wikipedia_url": "",
+      "count": 3,
+      "type": "Thing",
+      "relevance": "23%",
+      "relevance_pct": 23.0,
+      "related_words": "business development",
+      "qid": ""
+    },
+    {
+      "entity": "profitability",
+      "wikipedia_url": "",
+      "count": 3,
+      "type": "Thing",
+      "relevance": "22%",
+      "relevance_pct": 22.0,
+      "related_words": "profitability",
+      "qid": ""
+    },
+    {
+      "entity": "leadership",
+      "wikipedia_url": "",
+      "count": 3,
+      "type": "Thing",
+      "relevance": "20%",
+      "relevance_pct": 20.0,
+      "related_words": "leadership",
+      "qid": ""
+    },
+    {
+      "entity": "challenges",
+      "wikipedia_url": "",
+      "count": 3,
+      "type": "Thing",
+      "relevance": "19%",
+      "relevance_pct": 19.0,
+      "related_words": "challenges",
+      "qid": ""
+    },
+    {
+      "entity": "Objective",
+      "wikipedia_url": "[URL_REDACTED]",
+      "count": 3,
+      "type": "Thing",
+      "relevance": "18%",
+      "relevance_pct": 18.0,
+      "related_words": "objectives",
+      "qid": ""
+    },
+    {
+      "entity": "support",
+      "wikipedia_url": "",
+      "count": 3,
+      "type": "Thing",
+      "relevance": "17%",
+      "relevance_pct": 17.0,
+      "related_words": "support",
+      "qid": ""
+    },
+    {
+      "entity": "collaboration",
+      "wikipedia_url": "",
+      "count": 3,
+      "type": "Thing",
+      "relevance": "15%",
+      "relevance_pct": 15.0,
+      "related_words": "collaboration",
+      "qid": ""
+    },
+    {
+      "entity": "law firm leaders",
+      "wikipedia_url": "",
+      "count": 2,
+      "type": "Person",
+      "relevance": "65%",
+      "relevance_pct": 65.0,
+      "related_words": "law firm leaders",
+      "qid": ""
+    },
+    {
+      "entity": "practices",
+      "wikipedia_url": "",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "56%",
+      "relevance_pct": 56.0,
+      "related_words": "practices",
+      "qid": ""
+    },
+    {
+      "entity": "Methodology",
+      "wikipedia_url": "[URL_REDACTED]",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "38%",
+      "relevance_pct": 38.0,
+      "related_words": "methodology",
+      "qid": ""
+    },
+    {
+      "entity": "message",
+      "wikipedia_url": "",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "28%",
+      "relevance_pct": 28.0,
+      "related_words": "message",
+      "qid": ""
+    },
+    {
+      "entity": "Talent",
+      "wikipedia_url": "[URL_REDACTED]",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "27%",
+      "relevance_pct": 27.0,
+      "related_words": "talent",
+      "qid": "Q227561"
+    },
+    {
+      "entity": "attorneys",
+      "wikipedia_url": "",
+      "count": 2,
+      "type": "Person",
+      "relevance": "27%",
+      "relevance_pct": 27.0,
+      "related_words": "attorneys",
+      "qid": ""
+    },
+    {
+      "entity": "issues",
+      "wikipedia_url": "",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "25%",
+      "relevance_pct": 25.0,
+      "related_words": "issues",
+      "qid": ""
+    },
+    {
+      "entity": "solutions",
+      "wikipedia_url": "",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "23%",
+      "relevance_pct": 23.0,
+      "related_words": "solutions",
+      "qid": ""
+    },
+    {
+      "entity": "business development coaching",
+      "wikipedia_url": "",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "23%",
+      "relevance_pct": 23.0,
+      "related_words": "business development coaching",
+      "qid": ""
+    },
+    {
+      "entity": "workplace challenges",
+      "wikipedia_url": "",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "20%",
+      "relevance_pct": 20.0,
+      "related_words": "workplace challenges",
+      "qid": ""
+    },
+    {
+      "entity": "work environments",
+      "wikipedia_url": "",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "20%",
+      "relevance_pct": 20.0,
+      "related_words": "work environments",
+      "qid": ""
+    },
+    {
+      "entity": "strategy",
+      "wikipedia_url": "",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "19%",
+      "relevance_pct": 19.0,
+      "related_words": "strategy",
+      "qid": ""
+    },
+    {
+      "entity": "Leg",
+      "wikipedia_url": "",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "19%",
+      "relevance_pct": 19.0,
+      "related_words": "leg",
+      "qid": ""
+    },
+    {
+      "entity": "Three-Legged Stool",
+      "wikipedia_url": "",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "18%",
+      "relevance_pct": 18.0,
+      "related_words": "three-legged stool",
+      "qid": ""
+    },
+    {
+      "entity": "Rainmaking for Lawyers",
+      "wikipedia_url": "",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "17%",
+      "relevance_pct": 17.0,
+      "related_words": "name",
+      "qid": ""
+    },
+    {
+      "entity": "isolation",
+      "wikipedia_url": "",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "17%",
+      "relevance_pct": 17.0,
+      "related_words": "isolation",
+      "qid": ""
+    },
+    {
+      "entity": "symptoms",
+      "wikipedia_url": "",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "17%",
+      "relevance_pct": 17.0,
+      "related_words": "symptoms",
+      "qid": ""
+    },
+    {
+      "entity": "consulting approach",
+      "wikipedia_url": "",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "17%",
+      "relevance_pct": 17.0,
+      "related_words": "consulting approach",
+      "qid": ""
+    },
+    {
+      "entity": "everything",
+      "wikipedia_url": "",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "16%",
+      "relevance_pct": 16.0,
+      "related_words": "everything",
+      "qid": ""
+    },
+    {
+      "entity": "metrics",
+      "wikipedia_url": "",
+      "count": 2,
+      "type": "Thing",
+      "relevance": "16%",
+      "relevance_pct": 16.0,
+      "related_words": "metrics",
+      "qid": ""
+    },
+    {
+      "entity": "kinds",
+      "wikipedia_url": "",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "34%",
+      "relevance_pct": 34.0,
+      "related_words": "kinds",
+      "qid": ""
+    },
+    {
+      "entity": "Law Firm Consultant",
+      "wikipedia_url": "",
+      "count": 1,
+      "type": "Person",
+      "relevance": "33%",
+      "relevance_pct": 33.0,
+      "related_words": "law firm consultant",
+      "qid": ""
+    },
+    {
+      "entity": "Firm Compensation Consulting",
+      "wikipedia_url": "",
+      "count": 1,
+      "type": "Organization",
+      "relevance": "33%",
+      "relevance_pct": 33.0,
+      "related_words": "firm compensation consulting",
+      "qid": ""
+    },
+    {
+      "entity": "function",
+      "wikipedia_url": "",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "24%",
+      "relevance_pct": 24.0,
+      "related_words": "function",
+      "qid": ""
+    },
+    {
+      "entity": "Marketplace",
+      "wikipedia_url": "[URL_REDACTED]",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "24%",
+      "relevance_pct": 24.0,
+      "related_words": "marketplace",
+      "qid": ""
+    },
+    {
+      "entity": "rainmakers",
+      "wikipedia_url": "",
+      "count": 1,
+      "type": "Person",
+      "relevance": "24%",
+      "relevance_pct": 24.0,
+      "related_words": "rainmakers",
+      "qid": ""
+    },
+    {
+      "entity": "marketing",
+      "wikipedia_url": "",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "24%",
+      "relevance_pct": 24.0,
+      "related_words": "marketing",
+      "qid": ""
+    },
+    {
+      "entity": "messaging",
+      "wikipedia_url": "",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "24%",
+      "relevance_pct": 24.0,
+      "related_words": "messaging",
+      "qid": ""
+    },
+    {
+      "entity": "areas",
+      "wikipedia_url": "",
+      "count": 1,
+      "type": "Place",
+      "relevance": "24%",
+      "relevance_pct": 24.0,
+      "related_words": "areas",
+      "qid": ""
+    },
+    {
+      "entity": "Problem",
+      "wikipedia_url": "",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "23%",
+      "relevance_pct": 23.0,
+      "related_words": "problem",
+      "qid": ""
+    },
+    {
+      "entity": "problems",
+      "wikipedia_url": "",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "22%",
+      "relevance_pct": 22.0,
+      "related_words": "problems",
+      "qid": ""
+    },
+    {
+      "entity": "hiring",
+      "wikipedia_url": "",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "21%",
+      "relevance_pct": 21.0,
+      "related_words": "hiring",
+      "qid": ""
+    },
+    {
+      "entity": "heart",
+      "wikipedia_url": "",
+      "count": 1,
+      "type": "Place",
+      "relevance": "21%",
+      "relevance_pct": 21.0,
+      "related_words": "heart",
+      "qid": ""
+    },
+    {
+      "entity": "fundamentals",
+      "wikipedia_url": "",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "21%",
+      "relevance_pct": 21.0,
+      "related_words": "fundamentals",
+      "qid": ""
+    },
+    {
+      "entity": "Legal Management Service Organization",
+      "wikipedia_url": "",
+      "count": 1,
+      "type": "Organization",
+      "relevance": "19%",
+      "relevance_pct": 19.0,
+      "related_words": "legal management service organization",
+      "qid": ""
+    },
+    {
+      "entity": "group leaders",
+      "wikipedia_url": "",
+      "count": 1,
+      "type": "Person",
+      "relevance": "18%",
+      "relevance_pct": 18.0,
+      "related_words": "group leaders",
+      "qid": ""
+    },
+    {
+      "entity": "performance metrics",
+      "wikipedia_url": "",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "18%",
+      "relevance_pct": 18.0,
+      "related_words": "performance metrics",
+      "qid": ""
+    },
+    {
+      "entity": "business risks",
+      "wikipedia_url": "",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "17%",
+      "relevance_pct": 17.0,
+      "related_words": "business risks",
+      "qid": ""
+    },
+    {
+      "entity": "performance management systems",
+      "wikipedia_url": "",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "17%",
+      "relevance_pct": 17.0,
+      "related_words": "performance management systems",
+      "qid": ""
+    },
+    {
+      "entity": "consultants",
+      "wikipedia_url": "",
+      "count": 1,
+      "type": "Person",
+      "relevance": "16%",
+      "relevance_pct": 16.0,
+      "related_words": "consultants",
+      "qid": ""
+    },
+    {
+      "entity": "consistency",
+      "wikipedia_url": "",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "16%",
+      "relevance_pct": 16.0,
+      "related_words": "consistency",
+      "qid": ""
+    },
+    {
+      "entity": "compensation consulting",
+      "wikipedia_url": "",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "16%",
+      "relevance_pct": 16.0,
+      "related_words": "compensation consulting",
+      "qid": ""
+    },
+    {
+      "entity": "leadership consulting",
+      "wikipedia_url": "",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "16%",
+      "relevance_pct": 16.0,
+      "related_words": "leadership consulting",
+      "qid": ""
+    },
+    {
+      "entity": "operations frameworks",
+      "wikipedia_url": "",
+      "count": 1,
+      "type": "Thing",
+      "relevance": "16%",
+      "relevance_pct": 16.0,
+      "related_words": "operations frameworks",
+      "qid": ""
+    },
+    {
+      "entity": "consultation",
+      "wikipedia_url": "",
+      "count": 1,
+      "type": "Event",
+      "relevance": "15%",
+      "relevance_pct": 15.0,
+      "related_words": "consultation",
+      "qid": ""
+    }
+  ]
+}

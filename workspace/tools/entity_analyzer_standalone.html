@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entity Analyzer Export Viewer</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #1a1a2e; color: #eee; min-height: 100vh; }
+  .header { background: linear-gradient(135deg, #16213e, #0f3460); padding: 20px 30px; border-bottom: 3px solid #e94560; }
+  .header h1 { font-size: 24px; color: #fff; }
+  .header h1 span { color: #e94560; }
+  .header p { color: #aaa; font-size: 13px; margin-top: 4px; }
+  .content { max-width: 1200px; margin: 30px auto; padding: 0 30px 40px; }
+  .card { background: #16213e; border-radius: 12px; padding: 24px; margin-bottom: 20px; border: 1px solid #233; }
+  label { display: block; font-size: 13px; color: #aaa; margin-bottom: 6px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+  input[type=file] { width: 100%; padding: 10px 14px; background: #0f3460; border: 1px solid #334; border-radius: 8px; color: #fff; font-size: 14px; outline: none; }
+  .hint { color: #9aa3b2; font-size: 13px; line-height: 1.5; }
+  .results { margin-top: 20px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+  th { background: #0f3460; color: #e94560; padding: 10px 12px; text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+  td { padding: 8px 12px; border-bottom: 1px solid #233; font-size: 13px; vertical-align: top; }
+  tr:hover td { background: rgba(233,69,96,0.05); }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+  .tag-missing { background: #e94560; color: #fff; }
+  .tag-under { background: #f59e0b; color: #000; }
+  .tag-over { background: #10b981; color: #000; }
+  .tag-even { background: #334; color: #aaa; }
+  .tag-type { background: #0f3460; color: #7dd3fc; border: 1px solid #27466f; }
+  .summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+  .summary-box { background: #0f3460; border-radius: 8px; padding: 16px; text-align: center; }
+  .summary-box .num { font-size: 28px; font-weight: 800; }
+  .summary-box .label { font-size: 11px; color: #aaa; text-transform: uppercase; margin-top: 4px; }
+  .num-missing { color: #e94560; }
+  .num-under { color: #f59e0b; }
+  .num-over { color: #10b981; }
+  .num-even { color: #aaa; }
+  .muted { color: #8fa0b6; font-size: 12px; }
+  .error { color: #ff8b8b; }
+  code { background: #0f3460; padding: 2px 6px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>Entity <span>Analyzer</span> Export Viewer</h1>
+  <p>Open a saved JSON analysis file directly in the browser. No localhost needed.</p>
+</div>
+
+<div class="content">
+  <div class="card">
+    <label>Choose exported JSON result</label>
+    <input type="file" id="json-file" accept=".json,application/json">
+    <p class="hint" style="margin-top:12px;">
+      Use this with exported output from the entity analyzer. If you want, I can also add a small helper script next to this that generates the JSON files for you.
+    </p>
+  </div>
+
+  <div class="card">
+    <strong>Expected formats</strong>
+    <div class="hint" style="margin-top:10px;">
+      <div>• Single-page analysis with <code>entities</code> and <code>entity_count</code></div>
+      <div>• Competitive analysis with <code>entity_comparison</code> and <code>summary</code></div>
+    </div>
+  </div>
+
+  <div id="results" class="results"></div>
+</div>
+
+<script>
+const fileInput = document.getElementById('json-file');
+const resultsDiv = document.getElementById('results');
+
+fileInput.addEventListener('change', async (event) => {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    const text = await file.text();
+    const data = JSON.parse(text);
+    renderData(data, file.name);
+  } catch (e) {
+    resultsDiv.innerHTML = '<div class="card error">Failed to read JSON: ' + escapeHtml(e.message) + '</div>';
+  }
+});
+
+function renderData(data, fileName) {
+  if (data && (data.type === 'competitive_entity_analysis' || Array.isArray(data.entity_comparison))) {
+    renderCompetitive(data, fileName);
+    return;
+  }
+  if (data && (Array.isArray(data.entities) || typeof data.entity_count !== 'undefined')) {
+    renderSingle(data, fileName);
+    return;
+  }
+  resultsDiv.innerHTML = '<div class="card error">Unrecognized JSON format. I expected a single analysis export or a competitive comparison export.</div>';
+}
+
+function renderSingle(data, fileName) {
+  const entities = Array.isArray(data.entities) ? data.entities : [];
+  let html = '';
+  html += '<div class="card"><h3>Single Page Analysis</h3><p class="muted">Loaded from ' + escapeHtml(fileName) + '</p></div>';
+  html += '<div class="card"><h3>' + (data.entity_count ?? entities.length) + ' Entities Found</h3>';
+  html += '<p class="muted">' + (data.word_count ?? 'Unknown') + ' words analyzed</p>';
+  html += '<table><tr><th>Entity</th><th>Type</th><th>Mentions</th><th>Relevance</th><th>Related Words</th><th>Wikipedia</th></tr>';
+  for (const e of entities) {
+    const name = e.entity || e.name || '?';
+    const count = e.count || e.mention_count || 0;
+    const related = e.related_words || '-';
+    const wiki = e.wikipedia_url ? '<a href="' + escapeAttr(e.wikipedia_url) + '" target="_blank">Wiki</a>' : '-';
+    html += '<tr><td><strong>' + escapeHtml(name) + '</strong></td><td><span class="tag tag-type">' + escapeHtml(e.type || 'Thing') + '</span></td>';
+    html += '<td>' + escapeHtml(String(count)) + '</td><td>' + escapeHtml(String(e.relevance_pct ?? e.relevance ?? '-')) + '</td><td class="muted">' + escapeHtml(String(related)) + '</td><td>' + wiki + '</td></tr>';
+  }
+  html += '</table></div>';
+  resultsDiv.innerHTML = html;
+}
+
+function renderCompetitive(data, fileName) {
+  const s = data.summary || {};
+  const rows = Array.isArray(data.entity_comparison) ? data.entity_comparison : [];
+  let html = '';
+  html += '<div class="card"><h3>Competitive Entity Analysis</h3><p class="muted">Loaded from ' + escapeHtml(fileName) + '</p></div>';
+  html += '<div class="summary-grid">';
+  html += '<div class="summary-box"><div class="num num-missing">' + escapeHtml(String(s.missing ?? 0)) + '</div><div class="label">Missing</div></div>';
+  html += '<div class="summary-box"><div class="num num-under">' + escapeHtml(String(s.under ?? 0)) + '</div><div class="label">Under</div></div>';
+  html += '<div class="summary-box"><div class="num num-over">' + escapeHtml(String(s.over ?? 0)) + '</div><div class="label">Over</div></div>';
+  html += '<div class="summary-box"><div class="num num-even">' + escapeHtml(String(s.even ?? 0)) + '</div><div class="label">Even</div></div>';
+  html += '</div>';
+  html += '<div class="card"><h3>Entity Comparison (' + escapeHtml(String(s.total_entities ?? s.total ?? rows.length)) + ' total)</h3>';
+  html += '<table><tr><th>Entity</th><th>Type</th><th>Gap</th><th>You</th><th>Comp Avg</th><th>Comp Max</th><th>Delta</th></tr>';
+  for (const e of rows) {
+    const gapType = (e.gap_type || 'even').toLowerCase();
+    const tagClass = 'tag-' + (['missing','under','over','even'].includes(gapType) ? gapType : 'even');
+    const delta = typeof e.delta === 'number' && e.delta > 0 ? '+' + e.delta : (e.delta ?? '-');
+    html += '<tr><td><strong>' + escapeHtml(e.entity || '?') + '</strong></td>';
+    html += '<td><span class="tag tag-type">' + escapeHtml(e.type || 'Thing') + '</span></td>';
+    html += '<td><span class="tag ' + tagClass + '">' + escapeHtml(gapType.toUpperCase()) + '</span></td>';
+    html += '<td>' + escapeHtml(String(e.target_count ?? '-')) + '</td>';
+    html += '<td>' + escapeHtml(String(e.competitor_avg_count ?? '-')) + '</td>';
+    html += '<td>' + escapeHtml(String(e.competitor_max_count ?? '-')) + '</td>';
+    html += '<td>' + escapeHtml(String(delta)) + '</td></tr>';
+  }
+  html += '</table></div>';
+  resultsDiv.innerHTML = html;
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/\"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function escapeAttr(str) {
+  return escapeHtml(str);
+}
+</script>
+</body>
+</html>

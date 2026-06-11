@@ -1,0 +1,676 @@
+{
+  "version": "2.0",
+  "last_updated": "2026-03-23",
+  "steps": [
+    {
+      "name": "crawl",
+      "phase": 1,
+      "phase_name": "Data Collection",
+      "display_name": "Full site crawl",
+      "db_table": "crawl_pages",
+      "command": "python skills/seo-crawler/crawl.py {domain} --max-pages 0 --output {crawl_path}",
+      "required": true,
+      "depends_on": [],
+      "execution": "subprocess",
+      "feeds_deliverable": [
+        "technical"
+      ],
+      "time_estimate_min": 15,
+      "active": true
+    },
+    {
+      "name": "gsc_pull",
+      "phase": 1,
+      "phase_name": "Data Collection",
+      "display_name": "Google Search Console data pull",
+      "db_table": "gsc_query_data",
+      "command": "python tools/gsc_smart_pull.py --client {client} --max-rows 500000",
+      "required": true,
+      "depends_on": [],
+      "execution": "subprocess",
+      "feeds_deliverable": [
+        "keywords"
+      ],
+      "time_estimate_min": 10,
+      "active": true
+    },
+    {
+      "name": "ga4_pull",
+      "phase": 1,
+      "phase_name": "Data Collection",
+      "display_name": "Google Analytics 4 data pull",
+      "db_table": "ga4_metrics",
+      "command": "python tools/ga4_pull_to_db.py --client {client} --months 3",
+      "required": false,
+      "depends_on": [],
+      "execution": "subprocess",
+      "feeds_deliverable": [
+        "content"
+      ],
+      "time_estimate_min": 8,
+      "active": true
+    },
+    {
+      "name": "aa_rankings",
+      "phase": 1,
+      "phase_name": "Data Collection",
+      "display_name": "Agency Analytics ranking data pull",
+      "db_table": "rankings",
+      "command": "python skills/aa-ranking-pull/pull_rankings.py --campaign {campaign_id}",
+      "required": true,
+      "depends_on": [],
+      "execution": "subprocess",
+      "feeds_deliverable": [
+        "keywords"
+      ],
+      "time_estimate_min": 5,
+      "active": true
+    },
+    {
+      "name": "pagespeed",
+      "phase": 1,
+      "phase_name": "Data Collection",
+      "display_name": "Page speed analysis",
+      "db_table": "pagespeed_scores",
+      "command": "python tools/pagespeed_check.py --crawl {crawl_path} --top 30 --audit-id {audit_id} --output {output_dir}/{client}-pagespeed.json",
+      "required": true,
+      "depends_on": [
+        "crawl"
+      ],
+      "execution": "subprocess",
+      "feeds_deliverable": [
+        "technical"
+      ],
+      "time_estimate_min": 12,
+      "active": true
+    },
+    {
+      "name": "technical_seo",
+      "phase": 2,
+      "phase_name": "Technical Analysis",
+      "display_name": "Technical SEO check",
+      "db_table": "technical_seo_checks",
+      "command": "python tools/technical_seo_check.py --crawl {crawl_path} --audit-id {audit_id} --client {client}",
+      "required": true,
+      "depends_on": [
+        "crawl"
+      ],
+      "execution": "subprocess",
+      "feeds_deliverable": [
+        "technical"
+      ],
+      "time_estimate_min": 8,
+      "active": true
+    },
+    {
+      "name": "schema_verification",
+      "phase": 2,
+      "phase_name": "Technical Analysis",
+      "display_name": "Schema markup verification",
+      "db_table": "schema_validation",
+      "command": "python skills/schema-verification/verify.py --crawl {crawl_path} --audit-id {audit_id}",
+      "required": true,
+      "depends_on": [
+        "crawl"
+      ],
+      "execution": "subprocess",
+      "feeds_deliverable": [
+        "technical"
+      ],
+      "time_estimate_min": 6,
+      "active": true
+    },
+    {
+      "name": "redirect_check",
+      "phase": 2,
+      "phase_name": "Technical Analysis",
+      "display_name": "Redirect chain analysis",
+      "db_table": "redirect_chains",
+      "command": "python tools/redirect_analyzer.py --crawl {crawl_path} --audit-id {audit_id} --client {client}",
+      "required": true,
+      "depends_on": [
+        "crawl"
+      ],
+      "execution": "subprocess",
+      "feeds_deliverable": [
+        "technical"
+      ],
+      "time_estimate_min": 5,
+      "active": true
+    },
+    {
+      "name": "redirect_mapper",
+      "phase": 2,
+      "phase_name": "Technical Analysis",
+      "display_name": "Redirect mapping",
+      "db_table": "redirect_map",
+      "command": "python tools/redirect_mapper.py --crawl {crawl_path} --audit-id {audit_id} --client {client}",
+      "required": true,
+      "depends_on": [
+        "crawl"
+      ],
+      "execution": "subprocess",
+      "feeds_deliverable": [
+        "technical"
+      ],
+      "time_estimate_min": 4,
+      "active": true
+    },
+    {
+      "name": "sitemap_audit",
+      "phase": 2,
+      "phase_name": "Technical Analysis",
+      "display_name": "XML sitemap audit",
+      "db_table": "sitemap_audit",
+      "command": "python tools/sitemap_auditor.py --audit-id {audit_id} --campaign-id {campaign_id} --crawl {crawl_path} --client {client} --db {db_path}",
+      "required": true,
+      "depends_on": [
+        "crawl"
+      ],
+      "execution": "subprocess",
+      "feeds_deliverable": [
+        "technical"
+      ],
+      "time_estimate_min": 3,
+      "active": true
+    },
+    {
+      "name": "image_optimization",
+      "phase": 2,
+      "phase_name": "Technical Analysis",
+      "display_name": "Image optimization audit",
+      "db_table": "image_optimization",
+      "command": "python tools/image_audit.py --audit-id {audit_id} --campaign-id {campaign_id} --crawl {crawl_path} --client {client} --db {db_path}",
+      "required": true,
+      "depends_on": [
+        "crawl"
+      ],
+      "execution": "subprocess",
+      "feeds_deliverable": [
+        "technical"
+      ],
+      "time_estimate_min": 5,
+      "active": true
+    },
+    {
+      "name": "gsc_url_inspection",
+      "phase": 2,
+      "phase_name": "Technical Analysis",
+      "display_name": "GSC URL inspection",
+      "db_table": "url_inspections",
+      "command": "python skills/gsc-url-inspection/gsc_inspect.py --domain {domain} --property {gsc_property} --campaign-id {campaign_id} --account {gsc_account} --crawl {crawl_path}",
+      "required": false,
+      "depends_on": [
+        "crawl"
+      ],
+      "execution": "subprocess",
+      "feeds_deliverable": [
+        "technical"
+      ],
+      "time_estimate_min": 10,
+      "active": true
+    },
+    {
+      "name": "content_uniqueness",
+      "phase": 3,
+      "phase_name": "Content & Structure Analysis",
+      "display_name": "Content uniqueness check",
+      "db_table": "content_uniqueness",
+      "command": "python tools/content_uniqueness_check.py --crawl {crawl_path} --client {client} --campaign-id {campaign_id}",
+      "required": true,
+      "depends_on": [
+        "crawl"
+      ],
+      "execution": "subprocess",
+      "feeds_deliverable": [
+        "content"
+      ],
+      "time_estimate_min": 7,
+      "active": true
+    },
+    {
+      "name": "thin_content",
+      "phase": 3,
+      "phase_name": "Content & Structure Analysis",
+      "display_name": "Thin content detection",
+      "db_table": "thin_content",
+      "command": "python tools/thin_content_detector.py --audit-id {audit_id} --campaign-id {campaign_id} --crawl {crawl_path} --client {client} --db {db_path}",
+      "required": true,
+      "depends_on": [
+        "crawl"
+      ],
+      "execution": "subprocess",
+      "feeds_deliverable": [
+        "content"
+      ],
+      "time_estimate_min": 4,
+      "active": true
+    },
+    {
+      "name": "content_freshness",
+      "phase": 3,
+      "phase_name": "Content & Structure Analysis",
+      "display_name": "Content freshness analysis",
+      "db_table": "content_freshness",
+      "command": "python tools/content_freshness_checker.py --audit-id {audit_id} --campaign-id {campaign_id} --crawl {crawl_path} --client {client} --db {db_path}",
+      "required": true,
+      "depends_on": [
+        "crawl",
+        "gsc_pull"
+      ],
+      "execution": "subprocess",
+      "feeds_deliverable": [
+        "content"
+      ],
+      "time_estimate_min": 6,
+      "active": true
+    },
+    {
+      "name": "blog_detection",
+      "phase": 3,
+      "phase_name": "Content & Structure Analysis",
+      "display_name": "Blog detection",
+      "db_table": "blog_detection",
+      "command": "python skills/blog-identification/blog_identifier.py --crawl {crawl_path} --audit-id {audit_id} --client {client}",
+      "required": true,
+      "depends_on": [
+        "crawl"
+      ],
+      "execution": "subprocess",
+      "feeds_deliverable": [
+        "content"
+      ],
+      "time_estimate_min": 3,
+      "active": true
+    },
+    {
+      "name": "widget_detection",
+      "phase": 3,
+      "phase_name": "Content & Structure Analysis",
+      "display_name": "Widget detection",
+      "db_table": "widget_detection",
+      "command": "python tools/widget_detector.py --crawl {crawl_path} --audit-id {audit_id} --client {client}",
+      "required": true,
+      "depends_on": [
+        "crawl"
+      ],
+      "execution": "subprocess",
+      "feeds_deliverable": [
+        "content"
+      ],
+      "time_estimate_min": 4,
+      "active": true
+    },
+    {
+      "name": "content_disposition",
+      "phase": 3,
+      "phase_name": "Content & Structure Analysis",
+      "display_name": "Content disposition analysis",
+      "db_table": "content_dispositions",
+      "command": "python tools/content_disposition.py --crawl {crawl_path} --audit-id {audit_id} --client {client}",
+      "required": true,
+      "depends_on": [
+        "crawl",
+        "content_uniqueness"
+      ],
+      "execution": "subprocess",
+      "feeds_deliverable": [
+        "content"
+      ],
+      "time_estimate_min": 5,
+      "active": true
+    },
+    {
+      "name": "discover_audit",
+      "phase": 3,
+      "phase_name": "Content & Structure Analysis",
+      "display_name": "Google Discover audit",
+      "db_table": "discover_scores",
+      "command": null,
+      "required": true,
+      "depends_on": [
+        "crawl"
+      ],
+      "execution": "llm",
+      "feeds_deliverable": [
+        "content"
+      ],
+      "time_estimate_min": 4,
+      "active": true
+    },
+    {
+      "name": "keyword_mapping",
+      "phase": 4,
+      "phase_name": "Keyword & Ranking Analysis",
+      "display_name": "Keyword-to-page mapping",
+      "db_table": "keyword_page_map",
+      "command": "python skills/keyword-page-mapper/map_keywords.py --crawl {crawl_path} --audit-id {audit_id} --client {client} --campaign-id {campaign_id}",
+      "required": true,
+      "depends_on": [
+        "crawl",
+        "gsc_pull",
+        "aa_rankings"
+      ],
+      "execution": "subprocess",
+      "feeds_deliverable": [
+        "keywords"
+      ],
+      "time_estimate_min": 8,
+      "active": true
+    },
+    {
+      "name": "cannibalization",
+      "phase": 4,
+      "phase_name": "Keyword & Ranking Analysis",
+      "display_name": "Keyword cannibalization analysis",
+      "db_table": "url_cannibalization",
+      "command": null,
+      "required": true,
+      "depends_on": [
+        "keyword_mapping"
+      ],
+      "execution": "llm",
+      "feeds_deliverable": [
+        "keywords"
+      ],
+      "time_estimate_min": 6,
+      "active": true
+    },
+    {
+      "name": "consolidation",
+      "phase": 4,
+      "phase_name": "Keyword & Ranking Analysis",
+      "display_name": "Page consolidation recommendations",
+      "db_table": "consolidation_recommendations",
+      "command": "python skills/page-consolidation-analyzer/consolidate.py --crawl {crawl_path} --audit-id {audit_id} --client {client}",
+      "required": true,
+      "depends_on": [
+        "cannibalization",
+        "content_uniqueness"
+      ],
+      "execution": "subprocess",
+      "feeds_deliverable": [
+        "keywords"
+      ],
+      "time_estimate_min": 7,
+      "active": true
+    },
+    {
+      "name": "featured_snippets",
+      "phase": 4,
+      "phase_name": "Keyword & Ranking Analysis",
+      "display_name": "Featured snippet opportunities",
+      "db_table": "featured_snippet_opps",
+      "command": null,
+      "required": true,
+      "depends_on": [
+        "gsc_pull",
+        "aa_rankings"
+      ],
+      "execution": "llm",
+      "feeds_deliverable": [
+        "keywords"
+      ],
+      "time_estimate_min": 5,
+      "active": true
+    },
+    {
+      "name": "entity_analysis",
+      "phase": 5,
+      "phase_name": "Entity & Semantic Analysis",
+      "display_name": "Entity analysis",
+      "db_table": "page_entities",
+      "command": "python tools/entity_analyzer.py full --urls {top_urls} --cache {output_dir}/{client}-entity-graph.json --output {output_dir}/{client}-entities.json",
+      "required": true,
+      "depends_on": [
+        "crawl"
+      ],
+      "execution": "subprocess",
+      "feeds_deliverable": [
+        "content"
+      ],
+      "time_estimate_min": 10,
+      "active": true
+    },
+    {
+      "name": "semantic_audit",
+      "phase": 5,
+      "phase_name": "Entity & Semantic Analysis",
+      "display_name": "Semantic SEO audit",
+      "db_table": "recommendations",
+      "command": null,
+      "required": true,
+      "depends_on": [
+        "crawl",
+        "entity_analysis"
+      ],
+      "execution": "llm",
+      "feeds_deliverable": [
+        "content"
+      ],
+      "time_estimate_min": 8,
+      "active": true
+    },
+    {
+      "name": "linguistic_context",
+      "phase": 5,
+      "phase_name": "Entity & Semantic Analysis",
+      "display_name": "Linguistic context mapping",
+      "db_table": "context_maps",
+      "command": "python tools/linguistic_context_mapper.py --crawl {crawl_path} --audit-id {audit_id} --client {client}",
+      "required": true,
+      "depends_on": [
+        "crawl"
+      ],
+      "execution": "subprocess",
+      "feeds_deliverable": [
+        "content"
+      ],
+      "time_estimate_min": 6,
+      "active": true
+    },
+    {
+      "name": "topical_authority",
+      "phase": 5,
+      "phase_name": "Entity & Semantic Analysis",
+      "display_name": "Topical authority analysis",
+      "db_table": "topical_authority",
+      "command": null,
+      "required": true,
+      "depends_on": [
+        "crawl",
+        "keyword_mapping"
+      ],
+      "execution": "llm",
+      "feeds_deliverable": [
+        "content"
+      ],
+      "time_estimate_min": 7,
+      "active": true
+    },
+    {
+      "name": "pagerank",
+      "phase": 6,
+      "phase_name": "Link & Architecture Analysis",
+      "display_name": "PageRank analysis",
+      "db_table": "pagerank_scores",
+      "command": "python skills/pagerank-power-series/pagerank.py --crawl {crawl_path} --audit-id {audit_id} --output {output_dir}/{client}-pagerank.json",
+      "required": true,
+      "depends_on": [
+        "crawl"
+      ],
+      "execution": "subprocess",
+      "feeds_deliverable": [
+        "links"
+      ],
+      "time_estimate_min": 5,
+      "active": true
+    },
+    {
+      "name": "internal_link_depth",
+      "phase": 6,
+      "phase_name": "Link & Architecture Analysis",
+      "display_name": "Internal link depth analysis",
+      "db_table": "internal_link_depth",
+      "command": "python tools/internal_link_depth_checker.py --audit-id {audit_id} --campaign-id {campaign_id} --crawl {crawl_path} --client {client} --db {db_path}",
+      "required": true,
+      "depends_on": [
+        "crawl"
+      ],
+      "execution": "subprocess",
+      "feeds_deliverable": [
+        "links"
+      ],
+      "time_estimate_min": 4,
+      "active": true
+    },
+    {
+      "name": "orphan_pages",
+      "phase": 6,
+      "phase_name": "Link & Architecture Analysis",
+      "display_name": "Orphan page detection",
+      "db_table": "orphan_pages",
+      "command": "python tools/orphan_detector.py --audit-id {audit_id} --campaign-id {campaign_id} --crawl {crawl_path} --client {client} --db {db_path}",
+      "required": true,
+      "depends_on": [
+        "crawl",
+        "gsc_pull"
+      ],
+      "execution": "subprocess",
+      "feeds_deliverable": [
+        "links"
+      ],
+      "time_estimate_min": 3,
+      "active": true
+    },
+    {
+      "name": "backlink_profile",
+      "phase": 6,
+      "phase_name": "Link & Architecture Analysis",
+      "display_name": "Backlink profile analysis",
+      "db_table": "backlink_profile",
+      "command": null,
+      "required": true,
+      "depends_on": [
+        "aa_rankings"
+      ],
+      "execution": "llm",
+      "feeds_deliverable": [
+        "links"
+      ],
+      "time_estimate_min": 6,
+      "active": true
+    },
+    {
+      "name": "qrg_scoring",
+      "phase": 7,
+      "phase_name": "Quality & Scoring",
+      "display_name": "Quality Rater Guidelines scoring",
+      "db_table": "qrg_scores",
+      "command": null,
+      "required": true,
+      "depends_on": [
+        "crawl"
+      ],
+      "execution": "llm",
+      "feeds_deliverable": [
+        "scoring"
+      ],
+      "time_estimate_min": 9,
+      "active": true
+    },
+    {
+      "name": "geo_scoring",
+      "phase": 7,
+      "phase_name": "Quality & Scoring",
+      "display_name": "Geographic relevance scoring",
+      "db_table": "geo_scores",
+      "command": null,
+      "required": true,
+      "depends_on": [
+        "crawl"
+      ],
+      "execution": "llm",
+      "feeds_deliverable": [
+        "scoring"
+      ],
+      "time_estimate_min": 5,
+      "active": true
+    },
+    {
+      "name": "abcd_scoring",
+      "phase": 7,
+      "phase_name": "Quality & Scoring",
+      "display_name": "ABCD scoring",
+      "db_table": "abcd_scores",
+      "command": "python tools/abcd_scorer.py --crawl {crawl_path} --audit-id {audit_id} --client {client}",
+      "required": false,
+      "depends_on": [
+        "crawl"
+      ],
+      "execution": "subprocess",
+      "feeds_deliverable": [
+        "scoring"
+      ],
+      "time_estimate_min": 6,
+      "active": true
+    },
+    {
+      "name": "unified_gap",
+      "phase": 7,
+      "phase_name": "Quality & Scoring",
+      "display_name": "Unified gap analysis",
+      "db_table": "ranking_gaps",
+      "command": "python tools/unified_gap_analyzer.py --crawl {crawl_path} --audit-id {audit_id} --client {client} --campaign-id {campaign_id}",
+      "required": true,
+      "depends_on": [
+        "keyword_mapping",
+        "entity_analysis",
+        "semantic_audit",
+        "pagerank"
+      ],
+      "execution": "subprocess",
+      "feeds_deliverable": [
+        "scoring"
+      ],
+      "time_estimate_min": 8,
+      "active": true
+    },
+    {
+      "name": "competitor_serp",
+      "phase": 8,
+      "phase_name": "Competitive Context",
+      "display_name": "Competitor SERP analysis",
+      "db_table": "competitor_serp",
+      "command": null,
+      "required": true,
+      "depends_on": [
+        "keyword_mapping"
+      ],
+      "execution": "llm",
+      "feeds_deliverable": [
+        "competitive"
+      ],
+      "time_estimate_min": 7,
+      "active": true
+    },
+    {
+      "name": "js_rendering",
+      "phase": 2,
+      "phase_name": "Technical Analysis",
+      "display_name": "JS Rendering Check",
+      "db_table": "js_rendering",
+      "command": null,
+      "required": true,
+      "depends_on": [
+        "crawl"
+      ],
+      "execution": "llm",
+      "feeds_deliverable": [
+        "technical"
+      ],
+      "time_estimate_min": 5,
+      "active": false
+    }
+  ]
+}

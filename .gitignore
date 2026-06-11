@@ -1,0 +1,11 @@
+.env
+.credentials
+*.db
+*.sqlite
+*.sqlite3
+*secret*
+*token*
+__pycache__/
+.pytest_cache/
+node_modules/
+.DS_Store

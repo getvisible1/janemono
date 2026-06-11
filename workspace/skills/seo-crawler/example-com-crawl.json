@@ -1,0 +1,230 @@
+{
+  "domain": "example.com",
+  "base_url": "[URL_REDACTED]",
+  "crawl_date": "2026-03-25T13:48:57.489618",
+  "max_pages": 2,
+  "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+  "ssl": {
+    "valid": true,
+    "issuer": {
+      "countryName": "US",
+      "organizationName": "SSL Corporation",
+      "commonName": "Cloudflare TLS Issuing ECC CA 3"
+    },
+    "subject": {
+      "commonName": "example.com"
+    },
+    "expires": "May 14 18:57:50 2026 GMT",
+    "san": [
+      "example.com",
+      "*.example.com"
+    ]
+  },
+  "http_redirect": {
+    "redirects_to_https": false,
+    "final_url": "[URL_REDACTED]",
+    "status": 200
+  },
+  "robots_txt": {
+    "found": false,
+    "status": 404,
+    "content": "<!doctype html><html lang=\"en\"><head><title>Example Domain</title><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><style>body{background:#eee;width:60vw;margin:15vh auto;font-family:system-ui,sans-serif}h1{font-size:1.5em}div{opacity:0.8}a:link,a:visited{color:#348}</style></head><body><div><h1>Example Domain</h1><p>This domain is for use in documentation examples without needing permission. Avoid use in operations.</p><p><a href=\"[URL_REDACTED]">Learn more</a></p></div></body></html>\n",
+    "has_sitemap": false,
+    "has_disallow": false
+  },
+  "sitemap": {
+    "found": false,
+    "error": "Status 404",
+    "urls": []
+  },
+  "url_categories": {},
+  "pages": [
+    {
+      "url": "[URL_REDACTED]",
+      "status": 200,
+      "response_time_s": 0.111,
+      "size_bytes": 528,
+      "error": null,
+      "content_type": "text/html",
+      "is_html": true,
+      "title": "Example Domain",
+      "title_length": 14,
+      "title_pixel_width": null,
+      "meta_description": "",
+      "meta_description_length": 0,
+      "meta_robots": "",
+      "indexable": true,
+      "is_nofollow": false,
+      "is_noindex": false,
+      "index_status": "indexable",
+      "canonical": null,
+      "self_referencing_canonical": false,
+      "h1s": [
+        "Example Domain"
+      ],
+      "h1_count": 1,
+      "h2s": [],
+      "h2_count": 0,
+      "h3s": [],
+      "h3_count": 0,
+      "h4s": [],
+      "h4_count": 0,
+      "heading_sequence": [
+        {
+          "level": "h1",
+          "text": "Example Domain"
+        }
+      ],
+      "word_count": 21,
+      "body_text": "Example Domain Example Domain This domain is for use in documentation examples without needing permission. Avoid use in operations. Learn more",
+      "paragraphs": [
+        "This domain is for use in documentation examples without needing permission. Avoid use in operations."
+      ],
+      "paragraph_count": 1,
+      "sections": [
+        {
+          "h2": "__intro__",
+          "paragraphs": [
+            "This domain is for use in documentation examples without needing permission. Avoid use in operations."
+          ]
+        }
+      ],
+      "text_ratio": 26.9,
+      "avg_words_per_sentence": 7.0,
+      "internal_links": [],
+      "internal_links_count": 0,
+      "unique_internal_links": 0,
+      "placeholder_links_count": 0,
+      "contact_links": [],
+      "contact_links_count": 0,
+      "external_links": [
+        {
+          "url": "[URL_REDACTED]",
+          "anchors": [
+            "Learn more"
+          ],
+          "nofollow": false,
+          "rels": [],
+          "locations": [
+            "body"
+          ]
+        }
+      ],
+      "external_links_count": 1,
+      "nofollow_links_count": 0,
+      "images": [],
+      "images_count": 0,
+      "images_missing_alt": 0,
+      "images_missing_dimensions": 0,
+      "images_resolved_dimensions": 0,
+      "images_lazy_loaded": 0,
+      "json_ld": [],
+      "schema_types": [],
+      "og_tags": {},
+      "has_og_image": false,
+      "has_og_description": false,
+      "hreflang": [],
+      "hreflang_count": 0,
+      "headers": {
+        "content-type": "text/html",
+        "x-frame-options": "",
+        "x-content-type-options": "",
+        "x-xss-protection": "",
+        "strict-transport-security": "",
+        "content-security-policy": "",
+        "referrer-policy": "",
+        "server": "cloudflare",
+        "cache-control": ""
+      },
+      "scripts_count": 0,
+      "stylesheets_count": 0
+    }
+  ],
+  "crawl_stats": {
+    "total_discovered": 1,
+    "sitemap_urls": 0,
+    "crawled": 1,
+    "sitemap_only_pages": 0
+  },
+  "duplicates": {
+    "duplicate_titles": {},
+    "duplicate_meta_descriptions": {},
+    "duplicate_h1s": {}
+  },
+  "bloat_detection": {
+    "patterns_found": {},
+    "bloat_detected": false,
+    "bloat_urls": []
+  },
+  "summary": {
+    "pages_crawled": 1,
+    "pages_ok": 1,
+    "pages_error": 0,
+    "pages_redirected": 0,
+    "redirect_analysis": {
+      "total_redirecting": 0,
+      "severity_counts": {
+        "ok": 0,
+        "warning": 0,
+        "critical": 0
+      },
+      "loops_detected": 0,
+      "mixed_type_chains": 0,
+      "has_302_chains": 0,
+      "chains_by_hops": {},
+      "patterns_found": [],
+      "high_equity_risk": [],
+      "all_chains": []
+    },
+    "index_status": {
+      "indexable": 1,
+      "noindex": 0,
+      "nofollow": 0,
+      "blocked_by_robots": 0,
+      "non_200": 0,
+      "redirected": 0
+    },
+    "pages_analysable": 1,
+    "avg_response_time": 0.111,
+    "avg_word_count": 21,
+    "avg_text_ratio": 26.9,
+    "total_word_count": 21,
+    "thin_content_pages": 1,
+    "thin_content_urls": [
+      {
+        "url": "[URL_REDACTED]",
+        "word_count": 21
+      }
+    ],
+    "pages_missing_h1": 0,
+    "pages_multiple_h1": 0,
+    "pages_missing_title": 0,
+    "pages_long_title": 0,
+    "pages_short_title": 1,
+    "pages_missing_meta_desc": 1,
+    "pages_long_meta_desc": 0,
+    "pages_short_meta_desc": 0,
+    "pages_missing_canonical": 1,
+    "pages_noindex": 0,
+    "duplicate_titles": 0,
+    "duplicate_meta_descriptions": 0,
+    "duplicate_h1s": 0,
+    "total_images": 0,
+    "images_missing_alt": 0,
+    "images_missing_dimensions": 0,
+    "images_resolved_dimensions": 0,
+    "images_lazy_loaded": 0,
+    "avg_internal_links": 0,
+    "avg_external_links": 1,
+    "total_nofollow_links": 0,
+    "pages_with_schema": 0,
+    "pages_without_schema": 1,
+    "schema_types_found": [],
+    "security_headers": {
+      "hsts": 0,
+      "x_frame_options": 0,
+      "x_content_type": 0,
+      "csp": 0
+    }
+  }
+}

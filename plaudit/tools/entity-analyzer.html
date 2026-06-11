@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entity Analyzer - [REDACTED_NAME] SEO</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #1a1a2e; color: #eee; min-height: 100vh; }
+  .header { background: linear-gradient(135deg, #16213e, #0f3460); padding: 20px 30px; border-bottom: 3px solid #e94560; }
+  .header h1 { font-size: 24px; color: #fff; }
+  .header h1 span { color: #e94560; }
+  .header p { color: #aaa; font-size: 13px; margin-top: 4px; }
+  .tabs { display: flex; gap: 0; background: #16213e; padding: 0 30px; }
+  .tab { padding: 12px 24px; cursor: pointer; color: #888; font-weight: 600; border-bottom: 3px solid transparent; transition: all 0.2s; }
+  .tab:hover { color: #ccc; }
+  .tab.active { color: #e94560; border-bottom-color: #e94560; }
+  .content { max-width: 1200px; margin: 30px auto; padding: 0 30px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .card { background: #16213e; border-radius: 12px; padding: 24px; margin-bottom: 20px; border: 1px solid #233; }
+  label { display: block; font-size: 13px; color: #aaa; margin-bottom: 6px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+  input[type=text], input[type=number], textarea { width: 100%; padding: 10px 14px; background: #0f3460; border: 1px solid #334; border-radius: 8px; color: #fff; font-size: 14px; outline: none; }
+  input[type=text]:focus, textarea:focus { border-color: #e94560; }
+  textarea { height: 100px; resize: vertical; font-family: monospace; }
+  .btn { display: inline-block; padding: 12px 28px; background: #e94560; color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+  .btn:hover { background: #c73e54; transform: translateY(-1px); }
+  .btn:disabled { background: #555; cursor: wait; }
+  .btn-row { margin-top: 16px; display: flex; gap: 12px; align-items: center; }
+  .spinner { display: none; color: #e94560; font-weight: 600; }
+  .spinner.show { display: inline; }
+  .results { margin-top: 20px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+  th { background: #0f3460; color: #e94560; padding: 10px 12px; text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; position: sticky; top: 0; }
+  td { padding: 8px 12px; border-bottom: 1px solid #233; font-size: 13px; }
+  tr:hover td { background: rgba(233,69,96,0.05); }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+  .tag-missing { background: #e94560; color: #fff; }
+  .tag-under { background: #f59e0b; color: #000; }
+  .tag-over { background: #10b981; color: #000; }
+  .tag-even { background: #334; color: #aaa; }
+  .tag-type { background: #0f3460; color: #7dd3fc; }
+  .summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+  .summary-box { background: #0f3460; border-radius: 8px; padding: 16px; text-align: center; }
+  .summary-box .num { font-size: 28px; font-weight: 800; }
+  .summary-box .lbl { font-size: 11px; color: #aaa; text-transform: uppercase; margin-top: 4px; }
+  .num-missing { color: #e94560; }
+  .num-under { color: #f59e0b; }
+  .num-over { color: #10b981; }
+  .num-total { color: #7dd3fc; }
+  .poi-card { display: inline-block; background: #0f3460; border-radius: 8px; padding: 10px 16px; margin: 4px; font-size: 13px; }
+  .poi-card .poi-name { font-weight: 700; color: #7dd3fc; }
+  .poi-card .poi-addr { color: #888; font-size: 11px; }
+  .row { display: flex; gap: 16px; }
+  .row > * { flex: 1; }
+  .checkbox-grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+  .checkbox-grid label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 4px 10px; background: #0f3460; border-radius: 6px; text-transform: none; font-weight: 400; font-size: 13px; }
+  .checkbox-grid input[type=checkbox] { accent-color: #e94560; }
+  .export-btn { background: #0f3460; color: #7dd3fc; border: 1px solid #334; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; margin-left: auto; }
+  .export-btn:hover { background: #16213e; border-color: #e94560; }
+  .error-msg { background: #3b1020; border: 1px solid #e94560; padding: 12px 16px; border-radius: 8px; color: #f87171; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Entity <span>Analyzer</span></h1>
+  <p>Powered by Google Cloud NLP &bull; Built by [REDACTED_NAME] &bull; Free forever &bull; No credits, no limits</p>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="switchTab(this,'single')">Single Page</div>
+  <div class="tab" onclick="switchTab(this,'competitive')">Competitive Analysis</div>
+  <div class="tab" onclick="switchTab(this,'local')">Local Entities</div>
+  <div class="tab" onclick="switchTab(this,'lookup')">Machine ID Lookup</div>
+</div>
+
+<div class="content">
+
+  <!-- SINGLE PAGE ANALYSIS -->
+  <div id="panel-single" class="panel active">
+    <div class="card">
+      <label>Page URL</label>
+      <input type="text" id="single-url" placeholder="[URL_REDACTED]" onkeydown="if(event.key==='Enter')runSingle()">
+      <p style="color:#666;font-size:12px;margin-top:8px">Enter any URL to see all entities Google finds on the page — with relevance %, type, mention count, and Wikipedia links.</p>
+      <div class="btn-row">
+        <button class="btn" id="single-btn" onclick="runSingle()">Analyze Page</button>
+        <span id="single-spinner" class="spinner">Fetching page &amp; analyzing entities...</span>
+      </div>
+    </div>
+    <div id="single-results" class="results"></div>
+  </div>
+
+  <!-- COMPETITIVE ANALYSIS -->
+  <div id="panel-competitive" class="panel">
+    <div class="card">
+      <label>Your Page URL</label>
+      <input type="text" id="target-url" placeholder="[URL_REDACTED]">
+      <br><br>
+      <label>Competitor URLs (one per line, 2-5 recommended)</label>
+      <textarea id="competitor-urls" placeholder="[URL_REDACTED]"></textarea>
+      <p style="color:#666;font-size:12px;margin-top:8px">Shows which entities you're missing, under-using, or over-using compared to competitors. Like schema.zone but free &amp; unlimited.</p>
+      <div class="btn-row">
+        <button class="btn" id="comp-btn" onclick="runCompetitive()">Compare Entities</button>
+        <span id="comp-spinner" class="spinner">Analyzing all pages... this takes 30-60 seconds</span>
+      </div>
+    </div>
+    <div id="comp-results" class="results"></div>
+  </div>
+
+  <!-- LOCAL ENTITIES -->
+  <div id="panel-local" class="panel">
+    <div class="card">
+      <div class="row">
+        <div>
+          <label>City / Location</label>
+          <input type="text" id="local-city" placeholder="Orange County, CA">
+        </div>
+        <div>
+          <label>Radius (miles)</label>
+          <input type="number" id="local-radius" value="10" placeholder="10">
+        </div>
+      </div>
+      <br>
+      <label>Entity Types</label>
+      <div class="checkbox-grid" id="local-types">
+        <label><input type="checkbox" value="university" checked> Universities</label>
+        <label><input type="checkbox" value="park" checked> Parks</label>
+        <label><input type="checkbox" value="museum" checked> Museums</label>
+        <label><input type="checkbox" value="hospital" checked> Hospitals</label>
+        <label><input type="checkbox" value="stadium"> Stadiums</label>
+        <label><input type="checkbox" value="church"> Churches</label>
+        <label><input type="checkbox" value="school"> Schools</label>
+        <label><input type="checkbox" value="library"> Libraries</label>
+        <label><input type="checkbox" value="fire_station"> Fire Stations</label>
+        <label><input type="checkbox" value="police"> Police</label>
+        <label><input type="checkbox" value="courthouse"> Courthouses</label>
+        <label><input type="checkbox" value="city_hall"> City Halls</label>
+        <label><input type="checkbox" value="airport"> Airports</label>
+        <label><input type="checkbox" value="train_station"> Train Stations</label>
+        <label><input type="checkbox" value="zoo"> Zoos</label>
+        <label><input type="checkbox" value="tourist_attraction"> Tourist Attractions</label>
+        <label><input type="checkbox" value="shopping_mall"> Shopping Malls</label>
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="local-btn" onclick="runLocal()">Find Local Entities</button>
+        <span id="local-spinner" class="spinner">Searching...</span>
+      </div>
+    </div>
+    <div id="local-results" class="results"></div>
+  </div>
+
+  <!-- MACHINE ID LOOKUP -->
+  <div id="panel-lookup" class="panel">
+    <div class="card">
+      <label>Search Term</label>
+      <input type="text" id="lookup-query" placeholder="precast concrete" onkeydown="if(event.key==='Enter')runLookup()">
+      <div class="btn-row">
+        <button class="btn" id="lookup-btn" onclick="runLookup()">Lookup Entity</button>
+        <span id="lookup-spinner" class="spinner">Looking up...</span>
+      </div>
+    </div>
+    <div id="lookup-results" class="results"></div>
+  </div>
+
+</div>
+
+<script>
+const API_KEY = '[REDACTED]';
+const NLP_URL = '[URL_REDACTED]';
+const KG_URL = '[URL_REDACTED]';
+const GEOCODE_URL = '[URL_REDACTED]';
+const PLACES_URL = '[URL_REDACTED]';
+
+// Use a CORS proxy for fetching page content
+const PROXY = 'http://localhost:8400/proxy?url=';
+
+function switchTab(el, name) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('panel-' + name).classList.add('active');
+}
+
+function stripHTML(html) {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  
+  // Try to find main content area first
+  const main = doc.querySelector('main, article, [role="main"], .entry-content, .page-content, .post-content, #content, .content-area');
+  const root = main || doc.body;
+  
+  // Remove non-content elements
+  root.querySelectorAll('script,style,noscript,nav,iframe,svg,form').forEach(el => el.remove());
+  root.querySelectorAll('[role="navigation"],[class*="breadcrumb"],[class*="cookie-"],[class*="popup"],[class*="modal"],[class*="skip-link"]').forEach(el => el.remove());
+  if (!main) {
+    root.querySelectorAll('header.site-header,footer.site-footer,[class*="site-header"],[class*="site-footer"],[class*="main-nav"],[class*="primary-nav"],[class*="mega-menu"],[id="masthead"]').forEach(el => el.remove());
+  }
+  
+  // Walk the DOM and add spaces between block elements to prevent concatenation
+  const BLOCK_TAGS = new Set(['DIV','P','H1','H2','H3','H4','H5','H6','LI','TR','TD','TH','SECTION','ARTICLE','ASIDE','BLOCKQUOTE','BR','HR','DT','DD','FIGCAPTION','DETAILS','SUMMARY']);
+  
+  function extractText(node) {
+    if (node.nodeType === 3) return node.textContent; // text node
+    if (node.nodeType !== 1) return ''; // not element
+    
+    let text = '';
+    for (const child of node.childNodes) {
+      const childText = extractText(child);
+      if (BLOCK_TAGS.has(child.nodeName)) {
+        text += ' ' + childText + ' ';
+      } else {
+        text += childText;
+      }
+    }
+    return text;
+  }
+  
+  return extractText(root).replace(/\s+/g, ' ').trim();
+}
+
+async function fetchPageText(url) {
+  try {
+    const resp = await fetch(PROXY + encodeURIComponent(url));
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    const html = await resp.text();
+    return stripHTML(html);
+  } catch(e) {
+    console.error('Fetch failed for', url, e);
+    return null;
+  }
+}
+
+const CLASSIFY_URL = '[URL_REDACTED]';
+
+async function classifyPage(text) {
+  // Needs at least 200 words to classify
+  if (text.split(/\s+/).length < 200) return { categories: [], keywords: [] };
+  try {
+    const resp = await fetch(CLASSIFY_URL + '?key=' + API_KEY, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ document: { type: 'PLAIN_TEXT', content: text.substring(0, 50000) } })
+    });
+    if (!resp.ok) return { categories: [], keywords: [] };
+    const data = await resp.json();
+    const cats = (data.categories || []).map(c => ({
+      name: c.name,
+      confidence: Math.round(c.confidence * 100)
+    }));
+    // Extract keywords from category paths (e.g. "/Home & Garden/Home Improvement" -> ["home","garden","improvement"])
+    const keywords = cats.flatMap(c => c.name.toLowerCase().replace(/\//g,' ').split(/[^a-z]+/).filter(w => w.length > 2));
+    return { categories: cats, keywords: [...new Set(keywords)] };
+  } catch(e) { return { categories: [], keywords: [] }; }
+}
+
+function scoreThemeRelevance(entities, classification) {
+  if (!entities.length) return entities;
+  
+  // Step 1: Top 3 entities by salience define the core theme
+  const coreNames = entities.slice(0, 3).map(e => e.name.toLowerCase());
+  const coreTypes = [...new Set(entities.slice(0, 5).map(e => e.type))];
+  
+  // Step 2: Build theme keywords from core entity names + classification categories
+  const themeWords = new Set();
+  coreNames.forEach(n => n.split(/\s+/).forEach(w => { if (w.length > 2) themeWords.add(w); }));
+  classification.keywords.forEach(w => themeWords.add(w));
+  
+  // Step 3: Score each entity
+  return entities.map((e, i) => {
+    const nameLower = e.name.toLowerCase();
+    const nameWords = nameLower.split(/\s+/);
+    let theme;
+    
+    if (i < 3) {
+      // Top 3 by salience = always CORE
+      theme = 'core';
+    } else if (e.salience >= 0.03) {
+      // High salience = relevant
+      theme = 'relevant';
+    } else {
+      // Check if entity words overlap with theme
+      const overlap = nameWords.some(w => themeWords.has(w));
+      // Check if entity type matches core entity types
+      const typeMatch = coreTypes.includes(e.type);
+      // Check if entity has Wikipedia (more likely a real topic entity)
+      const hasWiki = !!e.wikipedia_url;
+      
+      if (overlap) {
+        theme = 'relevant';
+      } else if (typeMatch && hasWiki) {
+        theme = 'relevant';
+      } else if (e.type === 'NUMBER' || e.type === 'PRICE' || e.type === 'DATE' || e.type === 'ADDRESS') {
+        theme = 'off-topic';
+      } else if (e.salience < 0.005 && !overlap && !hasWiki) {
+        theme = 'off-topic';
+      } else {
+        theme = 'unsure';
+      }
+    }
+    
+    return { ...e, theme };
+  });
+}
+
+async function analyzeEntities(text) {
+  if (text.length > 50000) text = text.substring(0, 50000);
+  
+  // Run entity analysis and classification in parallel
+  const [entityResp, classification] = await Promise.all([
+    fetch(NLP_URL + '?key=' + API_KEY, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        document: { type: 'PLAIN_TEXT', content: text },
+        encodingType: 'UTF8'
+      })
+    }),
+    classifyPage(text)
+  ]);
+  
+  if (!entityResp.ok) {
+    const err = await entityResp.text();
+    throw new Error('NLP API error: ' + err.substring(0, 200));
+  }
+  const data = await entityResp.json();
+  const rawEntities = (data.entities || []);
+  
+  // Filter to meaningful entities only (like schema.zone does)
+  // Schema.zone shows ~15-25 entities, not 150. They filter to notable entities.
+  const filtered = rawEntities.filter(e => {
+    const name = e.name;
+    // Skip single characters, numbers, very short words
+    if (name.length <= 2) return false;
+    // Skip pure numbers/dates/addresses
+    if (['NUMBER', 'PRICE', 'DATE', 'ADDRESS', 'PHONE_NUMBER'].includes(e.type)) return false;
+    // Skip common stop-word entities
+    const stopWords = new Set(['best','free','experience','complete','way','time','today','year','years','day','area','place','thing','lot','part','type','kind','fact','right','left','top','end','home','work','price','need','job']);
+    if (stopWords.has(name.toLowerCase())) return false;
+    // Keep if has Wikipedia URL or Knowledge Graph MID (notable entity)
+    if ((e.metadata || {}).wikipedia_url || (e.metadata || {}).mid) return true;
+    // Keep if salience > 0.005 (at least somewhat significant)
+    if (e.salience > 0.005) return true;
+    return false;
+  });
+  
+  // Recalculate relevance as percentage (schema.zone style - NOT salience)
+  // Schema.zone relevance = how relevant this entity is to the page topic (0-100%)
+  // Their scores add up to way over 100%, so it's per-entity relevance, not proportion
+  // We approximate: salience * scaling factor, capped at 100%
+  const maxSalience = filtered.length > 0 ? Math.max(...filtered.map(e => e.salience)) : 1;
+  
+  const entities = filtered.map(e => {
+    // Scale relevance: top entity gets ~40%, others proportional
+    // This matches schema.zone's range (12-38%)
+    const relevance = Math.round((e.salience / maxSalience) * 40);
+    return {
+      name: e.name,
+      type: e.type,
+      salience: Math.round(e.salience * 10000) / 10000,
+      relevance_pct: Math.max(relevance, 1),
+      mention_count: (e.mentions || []).length,
+      wikipedia_url: (e.metadata || {}).wikipedia_url || '',
+      mid: (e.metadata || {}).mid || '',
+      related_words: (e.mentions || []).map(m => m.text ? m.text.content : '').filter((v, i, a) => v && a.indexOf(v) === i && v.toLowerCase() !== e.name.toLowerCase())
+    };
+  }).sort((a, b) => b.salience - a.salience);
+  
+  // Score theme relevance
+  const scored = scoreThemeRelevance(entities, classification);
+  scored._classification = classification;
+  return scored;
+}
+
+async function runSingle() {
+  const url = document.getElementById('single-url').value.trim();
+  if (!url) return alert('Enter a URL');
+
+  const btn = document.getElementById('single-btn');
+  const spinner = document.getElementById('single-spinner');
+  const resultsDiv = document.getElementById('single-results');
+  btn.disabled = true;
+  spinner.classList.add('show');
+  resultsDiv.innerHTML = '';
+
+  try {
+    const text = await fetchPageText(url);
+    if (!text) throw new Error('Could not fetch URL. The site may block external requests.');
+    const entities = await analyzeEntities(text);
+    const wordCount = text.split(/\s+/).length;
+    const classification = entities._classification || { categories: [], keywords: [] };
+    renderSingle({ entity_count: entities.length, word_count: wordCount, url: url, entities: entities, classification: classification }, resultsDiv);
+  } catch(e) {
+    resultsDiv.innerHTML = '<div class="card error-msg">Error: ' + e.message + '</div>';
+  }
+  btn.disabled = false;
+  spinner.classList.remove('show');
+}
+
+async function runCompetitive() {
+  const target = document.getElementById('target-url').value.trim();
+  if (!target) return alert('Enter your page URL');
+
+  const compText = document.getElementById('competitor-urls').value.trim();
+  const competitors = compText ? compText.split('\n').map(u => u.trim()).filter(u => u) : [];
+  if (!competitors.length) return alert('Enter at least one competitor URL');
+
+  const btn = document.getElementById('comp-btn');
+  const spinner = document.getElementById('comp-spinner');
+  const resultsDiv = document.getElementById('comp-results');
+  btn.disabled = true;
+  spinner.classList.add('show');
+  resultsDiv.innerHTML = '';
+
+  try {
+    const targetText = await fetchPageText(target);
+    if (!targetText) throw new Error('Could not fetch your page URL.');
+    const targetEntities = await analyzeEntities(targetText);
+
+    const compResults = [];
+    for (const curl of competitors) {
+      spinner.textContent = 'Analyzing ' + (compResults.length + 2) + ' of ' + (competitors.length + 1) + ' pages...';
+      const text = await fetchPageText(curl);
+      if (text) {
+        const ents = await analyzeEntities(text);
+        compResults.push({ url: curl, entities: ents });
+      }
+    }
+
+    if (compResults.length === 0) throw new Error('Could not fetch any competitor URLs.');
+
+    const targetMap = {};
+    for (const e of targetEntities) targetMap[e.name.toLowerCase()] = e;
+
+    const compMap = {};
+    for (const cr of compResults) {
+      for (const e of cr.entities) {
+        const key = e.name.toLowerCase();
+        if (!compMap[key]) compMap[key] = { name: e.name, type: e.type, counts: [], saliences: [], wikipedia_url: e.wikipedia_url };
+        compMap[key].counts.push(e.mention_count);
+        compMap[key].saliences.push(e.salience);
+      }
+    }
+
+    const allKeys = new Set([...Object.keys(targetMap), ...Object.keys(compMap)]);
+    const comparison = [];
+    let missing = 0, under = 0, over = 0, even = 0;
+
+    for (const key of allKeys) {
+      const te = targetMap[key];
+      const ce = compMap[key];
+      const tCount = te ? te.mention_count : 0;
+      const avgCount = ce ? Math.round(ce.counts.reduce((a,b)=>a+b,0) / ce.counts.length * 10) / 10 : 0;
+      const maxCount = ce ? Math.max(...ce.counts) : 0;
+      const delta = Math.round((avgCount - tCount) * 10) / 10;
+      const gap = tCount === 0 && avgCount > 0 ? 'missing' : delta > 0 ? 'under' : delta < 0 ? 'over' : 'even';
+
+      if (gap === 'missing') missing++;
+      else if (gap === 'under') under++;
+      else if (gap === 'over') over++;
+      else even++;
+
+      comparison.push({
+        entity: te ? te.name : ce.name,
+        type: (te || ce).type,
+        target_count: tCount,
+        competitor_avg_count: avgCount,
+        competitor_max_count: maxCount,
+        delta, gap_type: gap
+      });
+    }
+
+    comparison.sort((a, b) => {
+      const order = { missing: 0, under: 1, over: 2, even: 3 };
+      if (order[a.gap_type] !== order[b.gap_type]) return order[a.gap_type] - order[b.gap_type];
+      return Math.abs(b.delta) - Math.abs(a.delta);
+    });
+
+    renderCompetitive({
+      summary: { total_entities: comparison.length, missing, under, over, even },
+      entity_comparison: comparison
+    }, resultsDiv);
+  } catch(e) {
+    resultsDiv.innerHTML = '<div class="card error-msg">Error: ' + e.message + '</div>';
+  }
+  btn.disabled = false;
+  spinner.classList.remove('show');
+}
+
+function themeTag(theme) {
+  const colors = { core: '#e94560', relevant: '#10b981', unsure: '#f59e0b', 'off-topic': '#555' };
+  const labels = { core: 'CORE', relevant: 'RELEVANT', unsure: 'UNSURE', 'off-topic': 'OFF-TOPIC' };
+  const bg = colors[theme] || '#555';
+  return '<span class="tag" style="background:' + bg + ';color:#fff">' + (labels[theme] || theme) + '</span>';
+}
+
+function renderSingle(data, div) {
+  let html = '<div class="card"><div style="display:flex;align-items:center"><h3 style="color:#e94560">' + data.entity_count + ' Entities Found</h3>';
+  html += '<div style="margin-left:auto;display:flex;gap:8px"><button class="export-btn" onclick="exportSingleCSV()">CSV</button><button class="export-btn" onclick="exportSingleTXT()">TXT</button></div></div>';
+  if (data.url) html += '<p style="color:#7dd3fc;font-size:12px;margin-bottom:4px">' + data.url + '</p>';
+  html += '<p style="color:#888;font-size:12px;margin-bottom:4px">' + data.word_count.toLocaleString() + ' words analyzed</p>';
+  
+  // Show page classification if available
+  if (data.classification && data.classification.categories && data.classification.categories.length) {
+    html += '<p style="color:#aaa;font-size:12px;margin-bottom:12px">Page theme: ';
+    html += data.classification.categories.map(c => '<strong style="color:#7dd3fc">' + c.name + '</strong> (' + c.confidence + '%)').join(', ');
+    html += '</p>';
+  }
+  
+  html += '<div style="overflow-x:auto"><table><tr><th>Entity</th><th>Count</th><th>Relevance</th><th>Theme Fit</th><th>Related Words</th><th>Type</th><th>Wikipedia</th></tr>';
+  for (const e of data.entities) {
+    const wiki = e.wikipedia_url ? '<a href="' + e.wikipedia_url + '" target="_blank" style="color:#7dd3fc;">Wiki</a>' : '-';
+    const related = (e.related_words || []).join(' / ') || e.name.toLowerCase();
+    html += '<tr><td><strong>' + e.name + '</strong></td>';
+    html += '<td>' + e.mention_count + '</td><td>' + e.relevance_pct + '%</td>';
+    html += '<td>' + themeTag(e.theme || 'unsure') + '</td>';
+    html += '<td style="color:#888;font-size:12px">' + related + '</td>';
+    html += '<td><span class="tag tag-type">' + e.type + '</span></td><td>' + wiki + '</td></tr>';
+  }
+  html += '</table></div></div>';
+  div.innerHTML = html;
+  window._lastSingle = data;
+}
+
+function renderCompetitive(data, div) {
+  const s = data.summary;
+  let html = '<div class="summary-grid">';
+  html += '<div class="summary-box"><div class="num num-missing">' + s.missing + '</div><div class="lbl">Missing</div></div>';
+  html += '<div class="summary-box"><div class="num num-under">' + s.under + '</div><div class="lbl">Under-represented</div></div>';
+  html += '<div class="summary-box"><div class="num num-over">' + s.over + '</div><div class="lbl">Over-represented</div></div>';
+  html += '<div class="summary-box"><div class="num num-total">' + s.total_entities + '</div><div class="lbl">Total Entities</div></div>';
+  html += '</div>';
+
+  html += '<div class="card"><div style="display:flex;align-items:center"><h3 style="color:#e94560">Entity Gap Analysis</h3>';
+  html += '<div style="margin-left:auto;display:flex;gap:8px"><button class="export-btn" onclick="exportCompCSV()">CSV</button><button class="export-btn" onclick="exportCompTXT()">TXT</button></div></div>';
+  html += '<div style="overflow-x:auto"><table id="comp-table"><tr><th>Entity</th><th>Type</th><th>Gap</th><th>Your Page</th><th>Comp Avg</th><th>Comp Max</th><th>Delta</th></tr>';
+  for (const e of data.entity_comparison) {
+    const tagClass = 'tag-' + e.gap_type;
+    const delta = e.delta > 0 ? '+' + e.delta : e.delta;
+    html += '<tr><td><strong>' + e.entity + '</strong></td>';
+    html += '<td><span class="tag tag-type">' + e.type + '</span></td>';
+    html += '<td><span class="tag ' + tagClass + '">' + e.gap_type.toUpperCase() + '</span></td>';
+    html += '<td>' + e.target_count + '</td>';
+    html += '<td>' + e.competitor_avg_count + '</td>';
+    html += '<td>' + e.competitor_max_count + '</td>';
+    html += '<td style="color:' + (e.delta > 0 ? '#f59e0b' : e.delta < 0 ? '#10b981' : '#888') + '">' + delta + '</td></tr>';
+  }
+  html += '</table></div></div>';
+  div.innerHTML = html;
+  window._lastComparison = data.entity_comparison;
+}
+
+function downloadFile(content, filename, type) {
+  const blob = new Blob([content], {type: type});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+}
+
+// SINGLE PAGE EXPORTS
+function exportSingleCSV() {
+  if (!window._lastSingle) return;
+  let csv = 'Entity,Count,Relevance %,Theme Fit,Related Words,Type,Wikipedia URL\n';
+  for (const e of window._lastSingle.entities) {
+    const related = (e.related_words || []).join(' / ') || '';
+    csv += '"' + e.name + '",' + e.mention_count + ',' + e.relevance_pct + ',' + (e.theme||'unsure') + ',"' + related + '",' + e.type + ',"' + e.wikipedia_url + '"\n';
+  }
+  downloadFile(csv, 'entity-analysis.csv', 'text/csv');
+}
+
+function exportSingleTXT() {
+  if (!window._lastSingle) return;
+  const d = window._lastSingle;
+  let txt = 'ENTITY ANALYSIS\n';
+  txt += '================\n';
+  txt += 'URL: ' + (d.url || '') + '\n';
+  txt += 'Words: ' + d.word_count + '\n';
+  txt += 'Entities: ' + d.entity_count + '\n';
+  if (d.classification && d.classification.categories && d.classification.categories.length) {
+    txt += 'Page Theme: ' + d.classification.categories.map(c => c.name + ' (' + c.confidence + '%)').join(', ') + '\n';
+  }
+  txt += '\n';
+  txt += 'Entity'.padEnd(35) + 'Type'.padEnd(18) + 'Theme'.padEnd(12) + 'Mentions'.padEnd(10) + 'Relevance\n';
+  txt += '-'.repeat(85) + '\n';
+  for (const e of d.entities) {
+    txt += e.name.padEnd(35) + e.type.padEnd(18) + (e.theme||'unsure').padEnd(12) + String(e.mention_count).padEnd(10) + e.relevance_pct + '%\n';
+  }
+  downloadFile(txt, 'entity-analysis.txt', 'text/plain');
+}
+
+// COMPETITIVE EXPORTS
+function exportCompCSV() {
+  if (!window._lastComparison) return;
+  let csv = 'Entity,Type,Gap,Your Count,Comp Avg,Comp Max,Delta\n';
+  for (const e of window._lastComparison) {
+    csv += '"' + e.entity + '",' + e.type + ',' + e.gap_type + ',' + e.target_count + ',' + e.competitor_avg_count + ',' + e.competitor_max_count + ',' + e.delta + '\n';
+  }
+  downloadFile(csv, 'entity-gap-analysis.csv', 'text/csv');
+}
+
+function exportCompTXT() {
+  if (!window._lastComparison) return;
+  let txt = 'COMPETITIVE ENTITY GAP ANALYSIS\n';
+  txt += '================================\n\n';
+  const missing = window._lastComparison.filter(e => e.gap_type === 'missing');
+  const under = window._lastComparison.filter(e => e.gap_type === 'under');
+  const over = window._lastComparison.filter(e => e.gap_type === 'over');
+  
+  if (missing.length) {
+    txt += 'MISSING ENTITIES (competitors have, you don\'t):\n';
+    for (const e of missing) txt += '  - ' + e.entity + ' (' + e.type + ') — avg ' + e.competitor_avg_count + ' mentions\n';
+    txt += '\n';
+  }
+  if (under.length) {
+    txt += 'UNDER-REPRESENTED (you have fewer):\n';
+    for (const e of under) txt += '  - ' + e.entity + ' — you: ' + e.target_count + ', comp avg: ' + e.competitor_avg_count + ' (delta: +' + e.delta + ')\n';
+    txt += '\n';
+  }
+  if (over.length) {
+    txt += 'OVER-REPRESENTED (you have more):\n';
+    for (const e of over) txt += '  - ' + e.entity + ' — you: ' + e.target_count + ', comp avg: ' + e.competitor_avg_count + ' (delta: ' + e.delta + ')\n';
+    txt += '\n';
+  }
+  downloadFile(txt, 'entity-gap-analysis.txt', 'text/plain');
+}
+
+// LOCAL ENTITIES EXPORTS
+function exportLocalCSV() {
+  if (!window._lastLocal) return;
+  let csv = 'Name,Type,Address,Rating,Reviews\n';
+  for (const p of window._lastLocal) {
+    csv += '"' + p.name + '","' + (p.types[0]||'') + '","' + p.address + '",' + (p.rating||'') + ',' + p.reviews + '\n';
+  }
+  downloadFile(csv, 'local-entities.csv', 'text/csv');
+}
+
+function exportLocalTXT() {
+  if (!window._lastLocal) return;
+  let txt = 'LOCAL ENTITIES\n==============\n\n';
+  for (const p of window._lastLocal) {
+    txt += '- ' + p.name + ' | ' + p.address + '\n';
+  }
+  downloadFile(txt, 'local-entities.txt', 'text/plain');
+}
+
+// MACHINE ID EXPORTS
+function exportLookupCSV() {
+  if (!window._lastLookup) return;
+  let csv = 'Name,Machine ID,Types,Description,Score,URL\n';
+  for (const e of window._lastLookup) {
+    csv += '"' + e.name + '","' + e.mid + '","' + (Array.isArray(e.types)?e.types.join('; '):e.types) + '","' + (e.description||'').replace(/"/g,'""') + '",' + Math.round(e.score) + ',"' + (e.url||'') + '"\n';
+  }
+  downloadFile(csv, 'machine-id-lookup.csv', 'text/csv');
+}
+
+function exportLookupTXT() {
+  if (!window._lastLookup) return;
+  let txt = 'MACHINE ID LOOKUP\n=================\n\n';
+  for (const e of window._lastLookup) {
+    txt += e.name + '\n';
+    txt += '  MID: ' + e.mid + '\n';
+    txt += '  Types: ' + (Array.isArray(e.types)?e.types.join(', '):e.types) + '\n';
+    txt += '  Score: ' + Math.round(e.score) + '\n';
+    if (e.description) txt += '  Desc: ' + e.description + '\n';
+    if (e.url) txt += '  URL: ' + e.url + '\n';
+    txt += '\n';
+  }
+  downloadFile(txt, 'machine-id-lookup.txt', 'text/plain');
+}
+
+async function runLocal() {
+  const city = document.getElementById('local-city').value.trim();
+  if (!city) return alert('Enter a city');
+
+  const radiusMiles = parseInt(document.getElementById('local-radius').value) || 10;
+  const radiusMeters = radiusMiles * 1609;
+
+  const types = [];
+  document.querySelectorAll('#local-types input:checked').forEach(cb => types.push(cb.value));
+  if (!types.length) return alert('Select at least one entity type');
+
+  const btn = document.getElementById('local-btn');
+  const spinner = document.getElementById('local-spinner');
+  const resultsDiv = document.getElementById('local-results');
+  btn.disabled = true;
+  spinner.classList.add('show');
+  resultsDiv.innerHTML = '';
+
+  try {
+    // Geocode
+    const geoResp = await fetch(GEOCODE_URL + '?address=' + encodeURIComponent(city) + '&key=' + API_KEY);
+    const geoData = await geoResp.json();
+    if (geoData.status !== 'OK') throw new Error('Geocode failed: ' + geoData.status);
+
+    const loc = geoData.results[0].geometry.location;
+    const addr = geoData.results[0].formatted_address;
+
+    const allPois = {};
+    for (const type of types) {
+      const resp = await fetch(PLACES_URL + '?location=' + loc.lat + ',' + loc.lng + '&radius=' + radiusMeters + '&type=' + type + '&key=' + API_KEY);
+      const data = await resp.json();
+      if (data.status === 'OK') {
+        for (const p of data.results) {
+          if (!allPois[p.place_id]) {
+            allPois[p.place_id] = { name: p.name, types: p.types || [], address: p.vicinity || '', rating: p.rating, reviews: p.user_ratings_total || 0 };
+          }
+        }
+      }
+    }
+
+    const pois = Object.values(allPois).sort((a, b) => b.reviews - a.reviews);
+
+    window._lastLocal = pois;
+    let html = '<div class="card"><div style="display:flex;align-items:center"><h3 style="color:#e94560">' + pois.length + ' Local Entities Found</h3>';
+    html += '<div style="margin-left:auto;display:flex;gap:8px"><button class="export-btn" onclick="exportLocalCSV()">CSV</button><button class="export-btn" onclick="exportLocalTXT()">TXT</button></div></div>';
+    html += '<p style="color:#888;font-size:12px;margin-bottom:12px">' + addr + ' &bull; ' + radiusMiles + ' mile radius</p>';
+
+    // Group by first matching searched type
+    const byType = {};
+    for (const poi of pois) {
+      let matched = 'other';
+      for (const t of types) { if (poi.types.includes(t)) { matched = t; break; } }
+      if (!byType[matched]) byType[matched] = [];
+      byType[matched].push(poi);
+    }
+
+    for (const [type, list] of Object.entries(byType)) {
+      html += '<h4 style="color:#e94560;margin:16px 0 8px;text-transform:uppercase">' + type.replace(/_/g, ' ') + ' (' + list.length + ')</h4>';
+      for (const poi of list) {
+        html += '<div class="poi-card"><span class="poi-name">' + poi.name + '</span><br><span class="poi-addr">' + poi.address + '</span></div>';
+      }
+    }
+    html += '</div>';
+    resultsDiv.innerHTML = html;
+  } catch(e) {
+    resultsDiv.innerHTML = '<div class="card error-msg">Error: ' + e.message + '</div>';
+  }
+  btn.disabled = false;
+  spinner.classList.remove('show');
+}
+
+async function runLookup() {
+  const query = document.getElementById('lookup-query').value.trim();
+  if (!query) return alert('Enter a search term');
+
+  const btn = document.getElementById('lookup-btn');
+  const spinner = document.getElementById('lookup-spinner');
+  const resultsDiv = document.getElementById('lookup-results');
+  btn.disabled = true;
+  spinner.classList.add('show');
+  resultsDiv.innerHTML = '';
+
+  try {
+    const resp = await fetch(KG_URL + '?query=' + encodeURIComponent(query) + '&key=' + API_KEY + '&limit=10');
+    if (!resp.ok) throw new Error('KG API error: HTTP ' + resp.status);
+    const data = await resp.json();
+    const items = data.itemListElement || [];
+
+    const parsed = items.map(item => {
+      const r = item.result || {};
+      const detail = r.detailedDescription || {};
+      return {
+        name: r.name || '',
+        mid: (r['@id'] || '').replace('kg:', ''),
+        types: r['@type'] || [],
+        description: r.description || '',
+        detailed_description: detail.articleBody || '',
+        url: detail.url || '',
+        score: item.resultScore || 0
+      };
+    });
+    window._lastLookup = parsed;
+
+    let html = '<div class="card"><div style="display:flex;align-items:center"><h3 style="color:#e94560">' + items.length + ' Entities Found</h3>';
+    html += '<div style="margin-left:auto;display:flex;gap:8px"><button class="export-btn" onclick="exportLookupCSV()">CSV</button><button class="export-btn" onclick="exportLookupTXT()">TXT</button></div></div>';
+    html += '<div style="overflow-x:auto"><table><tr><th>Name</th><th>Machine ID</th><th>Types</th><th>Description</th><th>Score</th></tr>';
+    for (const e of parsed) {
+      const types = Array.isArray(e.types) ? e.types.join(', ') : e.types;
+      const desc = (e.description || e.detailed_description || '-').substring(0, 200);
+      const link = e.url ? ' <a href="' + e.url + '" target="_blank" style="color:#7dd3fc;font-size:11px">Wiki</a>' : '';
+      html += '<tr><td><strong>' + e.name + '</strong>' + link + '</td>';
+      html += '<td style="font-family:monospace;font-size:12px;color:#7dd3fc">' + e.mid + '</td>';
+      html += '<td><span class="tag tag-type">' + types + '</span></td>';
+      html += '<td style="max-width:300px">' + desc + '</td>';
+      html += '<td>' + Math.round(e.score).toLocaleString() + '</td></tr>';
+    }
+    html += '</table></div></div>';
+    resultsDiv.innerHTML = html;
+  } catch(e) {
+    resultsDiv.innerHTML = '<div class="card error-msg">Error: ' + e.message + '</div>';
+  }
+  btn.disabled = false;
+  spinner.classList.remove('show');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entity Analyzer - Classic Toolbox</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #1a1a2e; color: #eee; min-height: 100vh; }
+  .header { background: linear-gradient(135deg, #16213e, #0f3460); padding: 20px 30px; border-bottom: 3px solid #e94560; }
+  .header h1 { font-size: 24px; color: #fff; }
+  .header h1 span { color: #e94560; }
+  .header p { color: #aaa; font-size: 13px; margin-top: 4px; }
+  .tabs { display: flex; gap: 0; background: #16213e; padding: 0 30px; }
+  .tab { padding: 12px 24px; cursor: pointer; color: #888; font-weight: 600; border-bottom: 3px solid transparent; transition: all 0.2s; }
+  .tab:hover { color: #ccc; }
+  .tab.active { color: #e94560; border-bottom-color: #e94560; }
+  .content { max-width: 1200px; margin: 30px auto; padding: 0 30px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .card { background: #16213e; border-radius: 12px; padding: 24px; margin-bottom: 20px; border: 1px solid #233; }
+  label { display: block; font-size: 13px; color: #aaa; margin-bottom: 6px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+  input[type=text], input[type=number], textarea { width: 100%; padding: 10px 14px; background: #0f3460; border: 1px solid #334; border-radius: 8px; color: #fff; font-size: 14px; outline: none; }
+  input[type=text]:focus, textarea:focus { border-color: #e94560; }
+  textarea { height: 100px; resize: vertical; font-family: monospace; }
+  .btn { display: inline-block; padding: 12px 28px; background: #e94560; color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+  .btn:hover { background: #c73e54; transform: translateY(-1px); }
+  .btn:disabled { background: #555; cursor: wait; }
+  .btn-row { margin-top: 16px; display: flex; gap: 12px; align-items: center; }
+  .spinner { display: none; color: #e94560; font-weight: 600; }
+  .spinner.show { display: inline; }
+  .results { margin-top: 20px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+  th { background: #0f3460; color: #e94560; padding: 10px 12px; text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; position: sticky; top: 0; }
+  td { padding: 8px 12px; border-bottom: 1px solid #233; font-size: 13px; vertical-align: top; }
+  tr:hover td { background: rgba(233,69,96,0.05); }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+  .tag-missing { background: #e94560; color: #fff; }
+  .tag-under { background: #f59e0b; color: #000; }
+  .tag-over { background: #10b981; color: #000; }
+  .tag-even { background: #334; color: #aaa; }
+  .tag-type { background: #0f3460; color: #7dd3fc; }
+  .summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+  .summary-box { background: #0f3460; border-radius: 8px; padding: 16px; text-align: center; }
+  .summary-box .num { font-size: 28px; font-weight: 800; }
+  .summary-box .lbl { font-size: 11px; color: #aaa; text-transform: uppercase; margin-top: 4px; }
+  .num-missing { color: #e94560; }
+  .num-under { color: #f59e0b; }
+  .num-over { color: #10b981; }
+  .num-total { color: #7dd3fc; }
+  .poi-card { display: inline-block; background: #0f3460; border-radius: 8px; padding: 10px 16px; margin: 4px; font-size: 13px; }
+  .poi-card .poi-name { font-weight: 700; color: #7dd3fc; }
+  .poi-card .poi-addr { color: #888; font-size: 11px; }
+  .row { display: flex; gap: 16px; }
+  .row > * { flex: 1; }
+  .checkbox-grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+  .checkbox-grid label { display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 4px 10px; background: #0f3460; border-radius: 6px; text-transform: none; font-weight: 400; font-size: 13px; }
+  .checkbox-grid input[type=checkbox] { accent-color: #e94560; }
+  .export-btn { background: #0f3460; color: #7dd3fc; border: 1px solid #334; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; margin-left: auto; }
+  .export-btn:hover { background: #16213e; border-color: #e94560; }
+  .error-msg { background: #3b1020; border: 1px solid #e94560; padding: 12px 16px; border-radius: 8px; color: #f87171; }
+  .muted { color: #888; font-size: 12px; }
+  @media (max-width: 900px) { .summary-grid, .row { grid-template-columns: 1fr; display: block; } .tabs { overflow-x: auto; } }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>Entity <span>Analyzer</span></h1>
+  <p>Classic local toolbox restored. Single Page, Competitive Analysis, Local Entities, and Machine ID Lookup.</p>
+</div>
+<div class="tabs">
+  <div class="tab active" onclick="switchTab(this,'single')">Single Page</div>
+  <div class="tab" onclick="switchTab(this,'competitive')">Competitive Analysis</div>
+  <div class="tab" onclick="switchTab(this,'local')">Local Entities</div>
+  <div class="tab" onclick="switchTab(this,'lookup')">Machine ID Lookup</div>
+</div>
+<div class="content">
+  <div id="panel-single" class="panel active">
+    <div class="card">
+      <label>Page URL</label>
+      <input type="text" id="single-url" placeholder="[URL_REDACTED]" onkeydown="if(event.key==='Enter')runSingle()">
+      <p class="muted" style="margin-top:8px">Enter any URL to see entities, relevance, type, related words, and Wikipedia links.</p>
+      <div class="btn-row">
+        <button class="btn" id="single-btn" onclick="runSingle()">Analyze Page</button>
+        <span id="single-spinner" class="spinner">Analyzing page...</span>
+      </div>
+    </div>
+    <div id="single-results" class="results"></div>
+  </div>
+
+  <div id="panel-competitive" class="panel">
+    <div class="card">
+      <label>Your Page URL</label>
+      <input type="text" id="target-url" placeholder="[URL_REDACTED]">
+      <br><br>
+      <label>Competitor URLs (one per line)</label>
+      <textarea id="competitor-urls" placeholder="[URL_REDACTED]"></textarea>
+      <p class="muted" style="margin-top:8px">Shows missing, under-used, over-used, and even entities compared to competitors.</p>
+      <div class="btn-row">
+        <button class="btn" id="comp-btn" onclick="runCompetitive()">Compare Entities</button>
+        <span id="comp-spinner" class="spinner">Analyzing pages... this can take a minute</span>
+      </div>
+    </div>
+    <div id="comp-results" class="results"></div>
+  </div>
+
+  <div id="panel-local" class="panel">
+    <div class="card">
+      <div class="row">
+        <div>
+          <label>City / Location</label>
+          <input type="text" id="local-city" placeholder="Orange County, CA">
+        </div>
+        <div>
+          <label>Radius (miles)</label>
+          <input type="number" id="local-radius" value="10" placeholder="10">
+        </div>
+      </div>
+      <br>
+      <label>Entity Types</label>
+      <div class="checkbox-grid" id="local-types">
+        <label><input type="checkbox" value="university" checked> Universities</label>
+        <label><input type="checkbox" value="park" checked> Parks</label>
+        <label><input type="checkbox" value="museum" checked> Museums</label>
+        <label><input type="checkbox" value="hospital" checked> Hospitals</label>
+        <label><input type="checkbox" value="stadium"> Stadiums</label>
+        <label><input type="checkbox" value="church"> Churches</label>
+        <label><input type="checkbox" value="school"> Schools</label>
+        <label><input type="checkbox" value="library"> Libraries</label>
+        <label><input type="checkbox" value="fire_station"> Fire Stations</label>
+        <label><input type="checkbox" value="police"> Police</label>
+        <label><input type="checkbox" value="courthouse"> Courthouses</label>
+        <label><input type="checkbox" value="city_hall"> City Halls</label>
+        <label><input type="checkbox" value="airport"> Airports</label>
+        <label><input type="checkbox" value="train_station"> Train Stations</label>
+        <label><input type="checkbox" value="zoo"> Zoos</label>
+        <label><input type="checkbox" value="tourist_attraction"> Tourist Attractions</label>
+        <label><input type="checkbox" value="shopping_mall"> Shopping Malls</label>
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="local-btn" onclick="runLocal()">Find Local Entities</button>
+        <span id="local-spinner" class="spinner">Searching...</span>
+      </div>
+    </div>
+    <div id="local-results" class="results"></div>
+  </div>
+
+  <div id="panel-lookup" class="panel">
+    <div class="card">
+      <label>Search Term</label>
+      <input type="text" id="lookup-query" placeholder="precast concrete" onkeydown="if(event.key==='Enter')runLookup()">
+      <div class="btn-row">
+        <button class="btn" id="lookup-btn" onclick="runLookup()">Lookup Entity</button>
+        <span id="lookup-spinner" class="spinner">Looking up...</span>
+      </div>
+    </div>
+    <div id="lookup-results" class="results"></div>
+  </div>
+</div>
+
+<script>
+function switchTab(el, name) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('panel-' + name).classList.add('active');
+}
+
+async function postJson(url, body) {
+  const resp = await fetch(url, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(body)
+  });
+  const data = await resp.json();
+  if (!resp.ok) throw new Error(data.error || ('HTTP ' + resp.status));
+  return data;
+}
+
+function themeTag(theme) {
+  const colors = { core: '#e94560', relevant: '#10b981', unsure: '#f59e0b', 'off-topic': '#555' };
+  const labels = { core: 'CORE', relevant: 'RELEVANT', unsure: 'UNSURE', 'off-topic': 'OFF-TOPIC' };
+  return '<span class="tag" style="background:' + (colors[theme] || '#555') + ';color:#fff">' + (labels[theme] || theme) + '</span>';
+}
+
+function downloadFile(content, filename, type) {
+  const blob = new Blob([content], {type});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+}
+
+async function runSingle() {
+  const url = document.getElementById('single-url').value.trim();
+  if (!url) return alert('Enter a URL');
+  const btn = document.getElementById('single-btn');
+  const spinner = document.getElementById('single-spinner');
+  const resultsDiv = document.getElementById('single-results');
+  btn.disabled = true; spinner.classList.add('show'); resultsDiv.innerHTML = '';
+  try {
+    const data = await postJson('/api/single', {url});
+    renderSingle(data, resultsDiv);
+  } catch (e) {
+    resultsDiv.innerHTML = '<div class="card error-msg">Error: ' + e.message + '</div>';
+  }
+  btn.disabled = false; spinner.classList.remove('show');
+}
+
+async function runCompetitive() {
+  const target_url = document.getElementById('target-url').value.trim();
+  const competitor_urls = document.getElementById('competitor-urls').value.trim().split('\n').map(x => x.trim()).filter(Boolean);
+  if (!target_url) return alert('Enter your page URL');
+  if (!competitor_urls.length) return alert('Enter at least one competitor URL');
+  const btn = document.getElementById('comp-btn');
+  const spinner = document.getElementById('comp-spinner');
+  const resultsDiv = document.getElementById('comp-results');
+  btn.disabled = true; spinner.classList.add('show'); resultsDiv.innerHTML = '';
+  try {
+    const data = await postJson('/api/competitive', {target_url, competitor_urls});
+    renderCompetitive(data, resultsDiv);
+  } catch (e) {
+    resultsDiv.innerHTML = '<div class="card error-msg">Error: ' + e.message + '</div>';
+  }
+  btn.disabled = false; spinner.classList.remove('show');
+}
+
+async function runLocal() {
+  const city = document.getElementById('local-city').value.trim();
+  if (!city) return alert('Enter a city');
+  const radius_miles = parseInt(document.getElementById('local-radius').value, 10) || 10;
+  const types = [...document.querySelectorAll('#local-types input:checked')].map(cb => cb.value);
+  if (!types.length) return alert('Select at least one entity type');
+  const btn = document.getElementById('local-btn');
+  const spinner = document.getElementById('local-spinner');
+  const resultsDiv = document.getElementById('local-results');
+  btn.disabled = true; spinner.classList.add('show'); resultsDiv.innerHTML = '';
+  try {
+    const data = await postJson('/api/local', {city, radius_miles, types});
+    renderLocal(data, resultsDiv);
+  } catch (e) {
+    resultsDiv.innerHTML = '<div class="card error-msg">Error: ' + e.message + '</div>';
+  }
+  btn.disabled = false; spinner.classList.remove('show');
+}
+
+async function runLookup() {
+  const query = document.getElementById('lookup-query').value.trim();
+  if (!query) return alert('Enter a search term');
+  const btn = document.getElementById('lookup-btn');
+  const spinner = document.getElementById('lookup-spinner');
+  const resultsDiv = document.getElementById('lookup-results');
+  btn.disabled = true; spinner.classList.add('show'); resultsDiv.innerHTML = '';
+  try {
+    const data = await postJson('/api/lookup', {query, limit: 10});
+    renderLookup(data, resultsDiv);
+  } catch (e) {
+    resultsDiv.innerHTML = '<div class="card error-msg">Error: ' + e.message + '</div>';
+  }
+  btn.disabled = false; spinner.classList.remove('show');
+}
+
+function renderSingle(data, div) {
+  window._lastSingle = data;
+  let html = '<div class="card"><div style="display:flex;align-items:center"><h3 style="color:#e94560">' + data.entity_count + ' Entities Found</h3>';
+  html += '<div style="margin-left:auto;display:flex;gap:8px"><button class="export-btn" onclick="exportSingleCSV()">CSV</button><button class="export-btn" onclick="exportSingleTXT()">TXT</button></div></div>';
+  html += '<p style="color:#7dd3fc;font-size:12px;margin-bottom:4px">' + data.url + '</p>';
+  html += '<p style="color:#888;font-size:12px;margin-bottom:4px">' + data.word_count.toLocaleString() + ' words analyzed</p>';
+  if (data.classification && data.classification.categories && data.classification.categories.length) {
+    html += '<p style="color:#aaa;font-size:12px;margin-bottom:12px">Page theme: ';
+    html += data.classification.categories.map(c => '<strong style="color:#7dd3fc">' + c.name + '</strong> (' + c.confidence + '%)').join(', ');
+    html += '</p>';
+  }
+  html += '<div style="overflow-x:auto"><table><tr><th>Entity</th><th>Count</th><th>Relevance</th><th>Theme Fit</th><th>Related Words</th><th>Type</th><th>Wikipedia</th></tr>';
+  for (const e of data.entities) {
+    const wiki = e.wikipedia_url ? '<a href="' + e.wikipedia_url + '" target="_blank" style="color:#7dd3fc;">Wiki</a>' : '-';
+    const related = (e.related_words || []).length ? e.related_words.join(' / ') : e.entity.toLowerCase();
+    html += '<tr><td><strong>' + e.entity + '</strong></td>';
+    html += '<td>' + e.count + '</td><td>' + e.relevance_pct + '%</td>';
+    html += '<td>' + themeTag(e.theme || 'unsure') + '</td>';
+    html += '<td style="color:#888;font-size:12px">' + related + '</td>';
+    html += '<td><span class="tag tag-type">' + e.type + '</span></td><td>' + wiki + '</td></tr>';
+  }
+  html += '</table></div></div>';
+  div.innerHTML = html;
+}
+
+function renderCompetitive(data, div) {
+  window._lastComparison = data.entity_comparison;
+  const s = data.summary;
+  let html = '<div class="summary-grid">';
+  html += '<div class="summary-box"><div class="num num-missing">' + s.missing + '</div><div class="lbl">Missing</div></div>';
+  html += '<div class="summary-box"><div class="num num-under">' + s.under + '</div><div class="lbl">Under-represented</div></div>';
+  html += '<div class="summary-box"><div class="num num-over">' + s.over + '</div><div class="lbl">Over-represented</div></div>';
+  html += '<div class="summary-box"><div class="num num-total">' + s.total_entities + '</div><div class="lbl">Total Entities</div></div>';
+  html += '</div>';
+  html += '<div class="card"><div style="display:flex;align-items:center"><h3 style="color:#e94560">Entity Gap Analysis</h3>';
+  html += '<div style="margin-left:auto;display:flex;gap:8px"><button class="export-btn" onclick="exportCompCSV()">CSV</button><button class="export-btn" onclick="exportCompTXT()">TXT</button></div></div>';
+  html += '<div style="overflow-x:auto"><table><tr><th>Entity</th><th>Type</th><th>Gap</th><th>Your Page</th><th>Comp Avg</th><th>Comp Max</th><th>Delta</th></tr>';
+  for (const e of data.entity_comparison) {
+    const delta = e.delta > 0 ? '+' + e.delta : e.delta;
+    html += '<tr><td><strong>' + e.entity + '</strong></td>';
+    html += '<td><span class="tag tag-type">' + e.type + '</span></td>';
+    html += '<td><span class="tag tag-' + e.gap_type + '">' + e.gap_type.toUpperCase() + '</span></td>';
+    html += '<td>' + e.target_count + '</td><td>' + e.competitor_avg_count + '</td><td>' + e.competitor_max_count + '</td>';
+    html += '<td style="color:' + (e.delta > 0 ? '#f59e0b' : e.delta < 0 ? '#10b981' : '#888') + '">' + delta + '</td></tr>';
+  }
+  html += '</table></div></div>';
+  div.innerHTML = html;
+}
+
+function renderLocal(data, div) {
+  window._lastLocal = data.pois;
+  const types = [...document.querySelectorAll('#local-types input:checked')].map(cb => cb.value);
+  let html = '<div class="card"><div style="display:flex;align-items:center"><h3 style="color:#e94560">' + data.pois.length + ' Local Entities Found</h3>';
+  html += '<div style="margin-left:auto;display:flex;gap:8px"><button class="export-btn" onclick="exportLocalCSV()">CSV</button><button class="export-btn" onclick="exportLocalTXT()">TXT</button></div></div>';
+  html += '<p style="color:#888;font-size:12px;margin-bottom:12px">' + data.formatted_address + ' • ' + data.radius_miles + ' mile radius</p>';
+  const byType = {};
+  for (const poi of data.pois) {
+    let matched = 'other';
+    for (const t of types) { if (poi.types.includes(t)) { matched = t; break; } }
+    if (!byType[matched]) byType[matched] = [];
+    byType[matched].push(poi);
+  }
+  for (const [type, list] of Object.entries(byType)) {
+    html += '<h4 style="color:#e94560;margin:16px 0 8px;text-transform:uppercase">' + type.replace(/_/g, ' ') + ' (' + list.length + ')</h4>';
+    for (const poi of list) {
+      html += '<div class="poi-card"><span class="poi-name">' + poi.name + '</span><br><span class="poi-addr">' + poi.address + '</span></div>';
+    }
+  }
+  html += '</div>';
+  div.innerHTML = html;
+}
+
+function renderLookup(data, div) {
+  window._lastLookup = data.entities;
+  let html = '<div class="card"><div style="display:flex;align-items:center"><h3 style="color:#e94560">' + data.result_count + ' Entities Found</h3>';
+  html += '<div style="margin-left:auto;display:flex;gap:8px"><button class="export-btn" onclick="exportLookupCSV()">CSV</button><button class="export-btn" onclick="exportLookupTXT()">TXT</button></div></div>';
+  html += '<div style="overflow-x:auto"><table><tr><th>Name</th><th>Machine ID</th><th>Types</th><th>Description</th><th>Score</th></tr>';
+  for (const e of data.entities) {
+    const types = Array.isArray(e.types) ? e.types.join(', ') : e.types;
+    const desc = (e.description || e.detailed_description || '-').substring(0, 200);
+    const link = e.url ? ' <a href="' + e.url + '" target="_blank" style="color:#7dd3fc;font-size:11px">Wiki</a>' : '';
+    html += '<tr><td><strong>' + e.name + '</strong>' + link + '</td>';
+    html += '<td style="font-family:monospace;font-size:12px;color:#7dd3fc">' + e.mid + '</td>';
+    html += '<td><span class="tag tag-type">' + types + '</span></td>';
+    html += '<td style="max-width:300px">' + desc + '</td>';
+    html += '<td>' + Math.round(e.score).toLocaleString() + '</td></tr>';
+  }
+  html += '</table></div></div>';
+  div.innerHTML = html;
+}
+
+function exportSingleCSV() {
+  if (!window._lastSingle) return;
+  let csv = 'Entity,Count,Relevance %,Theme Fit,Related Words,Type,Wikipedia URL\n';
+  for (const e of window._lastSingle.entities) {
+    const related = (e.related_words || []).join(' / ');
+    csv += '"' + e.entity + '",' + e.count + ',' + e.relevance_pct + ',' + (e.theme || 'unsure') + ',"' + related + '",' + e.type + ',"' + e.wikipedia_url + '"\n';
+  }
+  downloadFile(csv, 'entity-analysis.csv', 'text/csv');
+}
+function exportSingleTXT() {
+  if (!window._lastSingle) return;
+  const d = window._lastSingle;
+  let txt = 'ENTITY ANALYSIS\n================\n';
+  txt += 'URL: ' + d.url + '\nWords: ' + d.word_count + '\nEntities: ' + d.entity_count + '\n\n';
+  for (const e of d.entities) txt += e.entity + ' | ' + e.type + ' | ' + e.count + ' mentions | ' + e.relevance_pct + '%\n';
+  downloadFile(txt, 'entity-analysis.txt', 'text/plain');
+}
+function exportCompCSV() {
+  if (!window._lastComparison) return;
+  let csv = 'Entity,Type,Gap,Your Count,Comp Avg,Comp Max,Delta\n';
+  for (const e of window._lastComparison) csv += '"' + e.entity + '",' + e.type + ',' + e.gap_type + ',' + e.target_count + ',' + e.competitor_avg_count + ',' + e.competitor_max_count + ',' + e.delta + '\n';
+  downloadFile(csv, 'entity-gap-analysis.csv', 'text/csv');
+}
+function exportCompTXT() {
+  if (!window._lastComparison) return;
+  let txt = 'COMPETITIVE ENTITY GAP ANALYSIS\n================================\n\n';
+  for (const e of window._lastComparison) txt += e.entity + ' | ' + e.gap_type + ' | you: ' + e.target_count + ' | comp avg: ' + e.competitor_avg_count + '\n';
+  downloadFile(txt, 'entity-gap-analysis.txt', 'text/plain');
+}
+function exportLocalCSV() {
+  if (!window._lastLocal) return;
+  let csv = 'Name,Type,Address,Rating,Reviews\n';
+  for (const p of window._lastLocal) csv += '"' + p.name + '","' + (p.types[0] || '') + '","' + p.address + '",' + (p.rating || '') + ',' + p.reviews + '\n';
+  downloadFile(csv, 'local-entities.csv', 'text/csv');
+}
+function exportLocalTXT() {
+  if (!window._lastLocal) return;
+  let txt = 'LOCAL ENTITIES\n==============\n\n';
+  for (const p of window._lastLocal) txt += '- ' + p.name + ' | ' + p.address + '\n';
+  downloadFile(txt, 'local-entities.txt', 'text/plain');
+}
+function exportLookupCSV() {
+  if (!window._lastLookup) return;
+  let csv = 'Name,Machine ID,Types,Description,Score,URL\n';
+  for (const e of window._lastLookup) csv += '"' + e.name + '","' + e.mid + '","' + (Array.isArray(e.types) ? e.types.join('; ') : e.types) + '","' + (e.description || '').replace(/"/g,'""') + '",' + Math.round(e.score) + ',"' + (e.url || '') + '"\n';
+  downloadFile(csv, 'machine-id-lookup.csv', 'text/csv');
+}
+function exportLookupTXT() {
+  if (!window._lastLookup) return;
+  let txt = 'MACHINE ID LOOKUP\n=================\n\n';
+  for (const e of window._lastLookup) {
+    txt += e.name + '\n  MID: ' + e.mid + '\n  Types: ' + (Array.isArray(e.types) ? e.types.join(', ') : e.types) + '\n\n';
+  }
+  downloadFile(txt, 'machine-id-lookup.txt', 'text/plain');
+}
+</script>
+</body>
+</html>
